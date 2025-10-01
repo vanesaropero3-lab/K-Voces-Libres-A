@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Actividades | K Voces Libres A</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+   <!-- NAVBAR -->
+  <nav>
+    <div class="logo-container"></div>
+     <img src="imagenes/Logo K voces y A (1).png" alt="Logo Voces libres"  class="logo-img"> 
+      <h1 class="logo">Voces Libres</h1>
+    </div>
+    <ul class="nav-list">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="actividades.html">Actividades</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contáctanos</a></li>
+    </ul>
+  </nav>
+
+  <!-- MENÚ INTERNO DE ACTIVIDADES -->
+  <section class="menu-interno">
+    <button onclick="mostrarActividad('sopa')" class="active">Sopa de Letras</button>
+    <button onclick="mostrarActividad('quiz')">Quiz</button>
+  </section>
+
+  <!-- SOPA DE LETRAS -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sopa de Letras - Igualdad de Género</title>
+    <style>
+        .sopa-activa {
+            background: linear-gradient(135deg, #a8d8ea 0%, #ffd6e7 100%);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            color: #5a5a5a;
+        }
+
+        .sopa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .sopa-header h2 {
+            color: #6a5acd;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin: 0;
+        }
+
+        .game-stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 1.2em;
+            color: #6a5acd;
+        }
+
+        .btn-reiniciar {
+            background: #ffb6c1;
+            color: #6a5acd;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reiniciar:hover {
+            background: #ff9eb5;
+            transform: scale(1.05);
+        }
+
+        .sopa-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .wordlist {
+            background: rgba(255,255,255,0.7);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 216, 234, 0.5);
+        }
+
+        .wordlist h3 {
+            color: #9370db;
+            margin-bottom: 15px;
+        }
+
+        .palabras-lista {
+            list-style: none;
+            padding: 0;
+        }
+
+        .palabras-lista li {
+            padding: 10px;
+            margin: 8px 0;
+            background: rgba(255,255,255,0.8);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-left: 4px solid #a8d8ea;
+        }
+
+        .palabras-lista li.encontrada {
+            background: rgba(152, 251, 152, 0.5);
+            text-decoration: line-through;
+            transform: scale(0.95);
+            border-left: 4px solid #98fb98;
+        }
+
+        .sopa-board-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .sopa-board {
+            display: grid;
+            grid-template-columns: repeat(15, 35px);
+            grid-template-rows: repeat(15, 35px);
+            gap: 2px;
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 15px;
+            position: relative;
+            border: 1px solid rgba(168, 216, 234, 0.5);
+        }
+
+        .letra {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.9);
+            color: #6a5acd;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(168, 216, 234, 0.3);
+        }
+
+        .letra.seleccionada {
+            background: #b19cd9;
+            color: white;
+            transform: scale(1.1);
+            z-index: 2;
+        }
+
+        .letra.encontrada {
+            background: #98fb98;
+            color: #5a5a5a;
+            animation: pulse 0.5s ease;
+            position: relative;
+        }
+
+        .letra.encontrada::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            width: 90%;
+            height: 3px;
+            background: #ffb6c1;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .sopa-instructions {
+            text-align: center;
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            border: 1px solid rgba(168, 216, 234, 0.5);
+            color: #6a5acd;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #a8d8ea 0%, #ffd6e7 100%);
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            color: #5a5a5a;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-jugar {
+            background: #98fb98;
+            color: #5a5a5a;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-jugar:hover {
+            background: #90ee90;
+            transform: scale(1.05);
+        }
+
+        .close {
+            color: #9370db;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #6a5acd;
+        }
+
+        @media (max-width: 768px) {
+            .sopa-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sopa-board {
+                grid-template-columns: repeat(15, 25px);
+                grid-template-rows: repeat(15, 25px);
+            }
+        }
+    </style>
+</head>
+<body>
+   <!-- SOPA DE LETRAS MEJORADA - SELECCIÓN EN LÍNEA RECTA -->
+    <section id="sopa" class="actividad sopa-activa juego-no-iniciado">
+        <div class="sopa-header">
+            <h2>🎮 Sopa de Letras - Igualdad de Género 🎯</h2>
+            <div class="game-stats">
+                <div class="timer">⏱️ Tiempo: <span id="tiempo">00:00</span></div>
+                <div class="score">🏆 Puntos: <span id="puntos">0</span></div>
+                <button id="comenzar" class="btn-comenzar">🚀 Comenzar Sopa</button>
+                <button id="reiniciar" class="btn-reiniciar" style="display:none;">🔄 Reiniciar</button>
+            </div>
+        </div>
+        
+        <div class="sopa-container">
+            <div class="wordlist">
+                <h3>🔍 Palabras a encontrar:</h3>
+                <ul class="palabras-lista">
+                    <li id="igualdad" data-word="IGUALDAD">✅ Igualdad</li>
+                    <li id="genero" data-word="GENERO">🔍 Género</li>
+                    <li id="feminismo" data-word="FEMINISMO">💜 Feminismo</li>
+                    <li id="derechos" data-word="DERECHOS">⚖️ Derechos</li>
+                    <li id="sororidad" data-word="SORORIDAD">👭 Sororidad</li>
+                    <li id="equidad" data-word="EQUIDAD">⚖️ Equidad</li>
+                    <li id="empoderamiento" data-word="EMPODERAMIENTO">💪 Empoderamiento</li>
+                </ul>
+            </div>
+
+            <div class="sopa-board-container">
+                <div class="sopa-board" id="sopaBoard"></div>
+                <div class="sopa-instructions">
+                    <p>🎯 <strong>Instrucciones:</strong> Haz clic y arrastra en línea recta para seleccionar</p>
+                    <p>✨ <strong>Consejo:</strong> Solo se permiten selecciones en horizontal, vertical o diagonal</p>
+                    <p>🚀 <strong>Para comenzar:</strong> Presiona el botón "Comenzar Sopa"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de felicitaciones -->
+        <div id="modalFelicitaciones" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>🎉 ¡Felicidades! 🎉</h2>
+                <div class="resultados-finales">
+                    <p>¡Completaste la sopa de letras!</p>
+                    <div class="stats-finales">
+                        <p>⏱️ Tiempo total: <span id="tiempoFinal">00:00</span></p>
+                        <p>🏆 Puntuación: <span id="puntosFinal">0</span> puntos</p>
+                        <p>⭐ Palabras encontradas: <span id="palabrasEncontradas">0</span>/7</p>
+                    </div>
+                    <button id="jugarOtraVez" class="btn-jugar">🔄 Jugar otra vez</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        class SopaDeLetras {
+            constructor() {
+                this.palabras = ['IGUALDAD', 'GENERO', 'FEMINISMO', 'DERECHOS', 'SORORIDAD', 'EQUIDAD', 'EMPODERAMIENTO'];
+                this.tablero = [];
+                this.tamano = 15;
+                this.palabrasEncontradas = new Set();
+                this.seleccionActual = [];
+                this.puntos = 0;
+                this.tiempoInicio = null;
+                this.timerInterval = null;
+                this.seleccionando = false;
+                this.direccion = null;
+                this.juegoIniciado = false;
+                
+                this.inicializar();
+            }
+
+            inicializar() {
+                this.crearTablero();
+                this.colocarPalabras();
+                this.rellenarEspaciosVacios();
+                this.dibujarTablero();
+                this.agregarEventListeners();
+            }
+
+            crearTablero() {
+                this.tablero = Array(this.tamano).fill().map(() => Array(this.tamano).fill(''));
+            }
+
+            colocarPalabras() {
+                const direcciones = [
+                    [0, 1],   // Horizontal →
+                    [1, 0],   // Vertical ↓
+                    [1, 1],   // Diagonal ↘
+                    [1, -1],  // Diagonal ↙
+                    [0, -1],  // Horizontal ←
+                    [-1, 0],  // Vertical ↑
+                    [-1, -1], // Diagonal ↖
+                    [-1, 1]   // Diagonal ↗
+                ];
+
+                this.palabras.forEach(palabra => {
+                    let colocada = false;
+                    let intentos = 0;
+
+                    while (!colocada && intentos < 100) {
+                        intentos++;
+                        const direccion = direcciones[Math.floor(Math.random() * direcciones.length)];
+                        const fila = Math.floor(Math.random() * (this.tamano - palabra.length * Math.abs(direccion[0])));
+                        const columna = Math.floor(Math.random() * (this.tamano - palabra.length * Math.abs(direccion[1])));
+
+                        if (this.puedeColocarPalabra(palabra, fila, columna, direccion)) {
+                            this.colocarPalabra(palabra, fila, columna, direccion);
+                            colocada = true;
+                        }
+                    }
+                });
+            }
+
+            puedeColocarPalabra(palabra, fila, columna, direccion) {
+                for (let i = 0; i < palabra.length; i++) {
+                    const nuevaFila = fila + i * direccion[0];
+                    const nuevaColumna = columna + i * direccion[1];
+
+                    if (nuevaFila < 0 || nuevaFila >= this.tamano || 
+                        nuevaColumna < 0 || nuevaColumna >= this.tamano ||
+                        (this.tablero[nuevaFila][nuevaColumna] !== '' && 
+                         this.tablero[nuevaFila][nuevaColumna] !== palabra[i])) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            colocarPalabra(palabra, fila, columna, direccion) {
+                for (let i = 0; i < palabra.length; i++) {
+                    const nuevaFila = fila + i * direccion[0];
+                    const nuevaColumna = columna + i * direccion[1];
+                    this.tablero[nuevaFila][nuevaColumna] = palabra[i];
+                }
+            }
+
+            rellenarEspaciosVacios() {
+                const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                for (let i = 0; i < this.tamano; i++) {
+                    for (let j = 0; j < this.tamano; j++) {
+                        if (this.tablero[i][j] === '') {
+                            this.tablero[i][j] = letras[Math.floor(Math.random() * letras.length)];
+                        }
+                    }
+                }
+            }
+
+            dibujarTablero() {
+                const sopaBoard = document.getElementById('sopaBoard');
+                sopaBoard.innerHTML = '';
+
+                for (let i = 0; i < this.tamano; i++) {
+                    for (let j = 0; j < this.tamano; j++) {
+                        const letra = document.createElement('div');
+                        letra.className = 'letra';
+                        letra.textContent = this.tablero[i][j];
+                        letra.dataset.fila = i;
+                        letra.dataset.columna = j;
+                        sopaBoard.appendChild(letra);
+                    }
+                }
+            }
+
+            iniciarTemporizador() {
+                this.tiempoInicio = new Date();
+                this.timerInterval = setInterval(() => {
+                    const ahora = new Date();
+                    const diferencia = Math.floor((ahora - this.tiempoInicio) / 1000);
+                    const minutos = Math.floor(diferencia / 60).toString().padStart(2, '0');
+                    const segundos = (diferencia % 60).toString().padStart(2, '0');
+                    document.getElementById('tiempo').textContent = `${minutos}:${segundos}`;
+                }, 1000);
+            }
+
+            comenzarJuego() {
+                this.juegoIniciado = true;
+                document.getElementById('sopa').classList.remove('juego-no-iniciado');
+                document.getElementById('comenzar').style.display = 'none';
+                document.getElementById('reiniciar').style.display = 'inline-block';
+                this.iniciarTemporizador();
+            }
+
+            agregarEventListeners() {
+                const sopaBoard = document.getElementById('sopaBoard');
+                sopaBoard.addEventListener('mousedown', this.iniciarSeleccion.bind(this));
+                sopaBoard.addEventListener('mouseover', this.continuarSeleccion.bind(this));
+                document.addEventListener('mouseup', this.finalizarSeleccion.bind(this));
+
+                document.getElementById('comenzar').addEventListener('click', () => this.comenzarJuego());
+                document.getElementById('reiniciar').addEventListener('click', () => this.reiniciar());
+                document.getElementById('jugarOtraVez').addEventListener('click', () => this.reiniciar());
+                document.querySelector('.close').addEventListener('click', () => {
+                    document.getElementById('modalFelicitaciones').style.display = 'none';
+                });
+            }
+
+            iniciarSeleccion(e) {
+                if (!this.juegoIniciado || !e.target.classList.contains('letra')) return;
+                
+                if (e.target.classList.contains('letra')) {
+                    this.seleccionando = true;
+                    this.seleccionActual = [e.target];
+                    this.direccion = null;
+                    this.marcarSeleccionada(e.target);
+                }
+            }
+
+            continuarSeleccion(e) {
+                if (!this.juegoIniciado || !this.seleccionando || !e.target.classList.contains('letra')) return;
+
+                const letraActual = e.target;
+                
+                // Evitar seleccionar la misma letra dos veces
+                if (this.seleccionActual.includes(letraActual)) return;
+
+                // Si es la segunda letra, determinar la dirección
+                if (this.seleccionActual.length === 1) {
+                    this.determinarDireccion(letraActual);
+                }
+
+                // Verificar si la letra actual sigue la dirección establecida
+                if (this.direccion && this.sigueDireccion(letraActual)) {
+                    this.seleccionActual.push(letraActual);
+                    this.marcarSeleccionada(letraActual);
+                }
+            }
+
+            determinarDireccion(nuevaLetra) {
+                const primeraLetra = this.seleccionActual[0];
+                const fila1 = parseInt(primeraLetra.dataset.fila);
+                const col1 = parseInt(primeraLetra.dataset.columna);
+                const fila2 = parseInt(nuevaLetra.dataset.fila);
+                const col2 = parseInt(nuevaLetra.dataset.columna);
+
+                const diffFila = fila2 - fila1;
+                const diffCol = col2 - col1;
+
+                // Solo permitir direcciones en línea recta
+                if (diffFila === 0 || diffCol === 0 || Math.abs(diffFila) === Math.abs(diffCol)) {
+                    this.direccion = {
+                        fila: Math.sign(diffFila),
+                        columna: Math.sign(diffCol)
+                    };
+                    this.seleccionActual.push(nuevaLetra);
+                    this.marcarSeleccionada(nuevaLetra);
+                }
+            }
+
+            sigueDireccion(letra) {
+                const ultimaLetra = this.seleccionActual[this.seleccionActual.length - 1];
+                const filaUltima = parseInt(ultimaLetra.dataset.fila);
+                const colUltima = parseInt(ultimaLetra.dataset.columna);
+                const filaActual = parseInt(letra.dataset.fila);
+                const colActual = parseInt(letra.dataset.columna);
+
+                const diffFila = filaActual - filaUltima;
+                const diffCol = colActual - colUltima;
+
+                return diffFila === this.direccion.fila && diffCol === this.direccion.columna;
+            }
+
+            finalizarSeleccion() {
+                if (this.juegoIniciado && this.seleccionActual.length > 0) {
+                    const palabraSeleccionada = this.seleccionActual.map(letra => letra.textContent).join('');
+                    this.verificarPalabra(palabraSeleccionada);
+                    this.limpiarSeleccion();
+                }
+                this.seleccionando = false;
+                this.direccion = null;
+            }
+
+            marcarSeleccionada(letra) {
+                letra.classList.add('seleccionada');
+            }
+
+            limpiarSeleccion() {
+                this.seleccionActual.forEach(letra => {
+                    letra.classList.remove('seleccionada');
+                });
+                this.seleccionActual = [];
+            }
+
+            verificarPalabra(palabra) {
+                const palabraNormalizada = palabra.toUpperCase();
+                const palabraInvertida = palabraNormalizada.split('').reverse().join('');
+
+                if (this.palabras.includes(palabraNormalizada) && !this.palabrasEncontradas.has(palabraNormalizada)) {
+                    this.palabraEncontrada(palabraNormalizada);
+                } else if (this.palabras.includes(palabraInvertida) && !this.palabrasEncontradas.has(palabraInvertida)) {
+                    this.palabraEncontrada(palabraInvertida);
+                }
+            }
+
+            palabraEncontrada(palabra) {
+                this.palabrasEncontradas.add(palabra);
+                this.puntos += palabra.length * 10;
+                
+                // Marcar letras como encontradas permanentemente
+                this.seleccionActual.forEach(letra => {
+                    letra.classList.add('encontrada');
+                    letra.classList.remove('seleccionada');
+                });
+
+                // Marcar palabra en la lista
+                const elementoLista = document.querySelector(`[data-word="${palabra}"]`);
+                if (elementoLista) {
+                    elementoLista.classList.add('encontrada');
+                }
+
+                // Actualizar puntuación
+                document.getElementById('puntos').textContent = this.puntos;
+
+                // Verificar si se completó el juego
+                if (this.palabrasEncontradas.size === this.palabras.length) {
+                    this.juegoCompletado();
+                }
+            }
+
+            juegoCompletado() {
+                clearInterval(this.timerInterval);
+                
+                const tiempoFinal = document.getElementById('tiempo').textContent;
+                document.getElementById('tiempoFinal').textContent = tiempoFinal;
+                document.getElementById('puntosFinal').textContent = this.puntos;
+                document.getElementById('palabrasEncontradas').textContent = this.palabrasEncontradas.size;
+                
+                setTimeout(() => {
+                    document.getElementById('modalFelicitaciones').style.display = 'block';
+                }, 1000);
+            }
+
+            reiniciar() {
+                clearInterval(this.timerInterval);
+                this.palabrasEncontradas.clear();
+                this.puntos = 0;
+                this.seleccionando = false;
+                this.direccion = null;
+                this.juegoIniciado = false;
+                
+                document.getElementById('puntos').textContent = '0';
+                document.getElementById('tiempo').textContent = '00:00';
+                
+                // Limpiar estilos
+                document.querySelectorAll('.encontrada, .seleccionada').forEach(elemento => {
+                    elemento.classList.remove('encontrada', 'seleccionada');
+                });
+                
+                // Resetear botones
+                document.getElementById('comenzar').style.display = 'inline-block';
+                document.getElementById('reiniciar').style.display = 'none';
+                document.getElementById('sopa').classList.add('juego-no-iniciado');
+                
+                document.getElementById('modalFelicitaciones').style.display = 'none';
+                
+                // Reiniciar juego
+                this.inicializar();
+            }
+        }
+
+        // Inicializar el juego cuando la página cargue
+        document.addEventListener('DOMContentLoaded', () => {
+            new SopaDeLetras();
+        });
+    </script>
+</body>
+</html>
+  <!-- QUIZ -->
+  <section id="quiz" class="actividad sopa-oculta">
+    <h2>Quiz sobre Igualdad de Género</h2>
+    
+    <div class="quiz-container">
+      <div id="pregunta-actual">1 de 10</div>
+      <div id="pregunta" class="pregunta"></div>
+      <div id="opciones" class="opciones"></div>
+      <button id="siguiente-btn" class="btn-siguiente" onclick="siguientePregunta()">Siguiente</button>
+      <div id="resultado" class="resultado"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="redes">
+      <a href="https://whatsapp.com/channel/0029VbBk6fp1HspqADhPJh2y" target="_blank">
+        <img src="imagenes/whatsapp.png" alt="WhatsApp">
+      </a>
+      <a href="https://www.facebook.com/share/178E8FmNDa/" target="_blank">
+        <img src="imagenes/facebook.png" alt="Facebook">
+      </a>
+      <a href="https://www.instagram.com/k_voces_libres_a?igsh=MWJ4Mm51ZWkwbzJ6Mw==" target="_blank">
+        <img src="imagenes/instagram.png" alt="Instagram">
+      </a>
+    </div>
+    <p>© 2025 K Voces Libres A - Todos los derechos reservados</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

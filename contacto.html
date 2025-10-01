@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contáctanos | K Voces Libres A</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo-container"></div>
+     <img src="imagenes/Logo K voces y A (1).png" alt="Logo Voces libres"  class="logo-img"> 
+      <h1 class="logo">Voces Libres</h1>
+    </div>
+    <ul class="nav-list">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="actividades.html">Actividades</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contáctanos</a></li>
+    </ul>
+  </nav>
+
+<section class="contenido">
+  <h2>Contáctanos</h2>
+  <p>¿Tienes dudas, comentarios o sugerencias? ¡Estamos para escucharte!</p>
+
+  <!-- Formulario -->
+  <form id="form-contacto" class="bloque morado">
+    <input type="text" name="user_name" placeholder="Tu nombre" required>
+    <input type="email" name="user_email" placeholder="Tu correo" required>
+    <textarea name="message" placeholder="Tu mensaje" rows="5" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <!-- Mensaje de estado -->
+  <p id="mensaje-estado"></p>
+</section>
+
+<!-- Librería EmailJS (una sola vez) -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  // Inicializa EmailJS con tu Public Key
+  emailjs.init("PyfXk0fU26eh-WCQA");
+
+  const form = document.getElementById("form-contacto");
+  const estado = document.getElementById("mensaje-estado");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm("service_4pelktv", "template_doqiyrt", this)
+      .then(function() {
+        estado.textContent = "✅ ¡Mensaje enviado con éxito!";
+        estado.style.color = "green";
+        form.reset();
+      }, function(error) {
+        estado.textContent = "❌ Error al enviar. Revisa la consola.";
+        estado.style.color = "red";
+        console.error("EmailJS error:", error);
+      });
+  });
+</script>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="redes">
+      <a href="https://whatsapp.com/channel/0029VbBk6fp1HspqADhPJh2y" target="_blank">
+        <img src="imagenes/whatsapp.png" alt="WhatsApp">
+      </a>
+      <a href="https://www.facebook.com/share/178E8FmNDa/" target="_blank">
+        <img src="imagenes/facebook.png" alt="Facebook">
+      </a>
+      <a href="https://www.instagram.com/k_voces_libres_a?igsh=MWJ4Mm51ZWkwbzJ6Mw==" target="_blank">
+        <img src="imagenes/instagram.png" alt="Instagram">
+      </a>
+    </div>
+     <div class="copyright">
+      <p>&copy; 2025 K Voces Libres V.</p>
+    </div>
+  </footer>
+
+  <!-- Tu JS propio si lo tienes -->
+  <script src="script.js"></script>
+</body>
+</html>

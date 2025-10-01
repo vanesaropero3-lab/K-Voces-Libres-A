@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voces Libres por la Igualdad</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilos adicionales para los nuevos cuadros de conceptos */
+    .conceptos-tematicos {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .conceptos-tematicos h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #2d3436;
+      border-bottom: 2px solid #f9afc9;
+      padding-bottom: 0.5rem;
+    }
+    
+    .concepto-tema {
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .concepto-tema:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .concepto-tema h3 {
+      margin-top: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      padding-bottom: 0.5rem;
+      color: rgb(240, 215, 215);
+    }
+    
+    .concepto-tema.verde { background: #55efc4; color: #2d3436; }
+    .concepto-tema.verde h3 { color: #2d3436; border-bottom: 1px solid rgba(45, 52, 54, 0.3); }
+    
+    .concepto-tema.rosado { background: #f78fb3; color: rgb(253, 214, 214); }
+    .concepto-tema.azul { background: #74b9ff; color: rgb(250, 212, 212); }
+    .concepto-tema.morado { background: #a29bfe; color: white; }
+    
+    /* Estilos para las nuevas secciones */
+    .modelos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .modelo-card {
+      background: rgb(251, 184, 227);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+    
+    .modelo-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .modelo-card h4 {
+      color: #f78fb3;
+      margin-top: 0;
+      border-bottom: 2px solid #f78fb3;
+      padding-bottom: 0.5rem;
+    }
+    
+    .acudir-lista {
+      background: rgb(165, 217, 249);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .acudir-lista h3 {
+      color: #f78fb3;
+      margin-top: 0;
+    }
+    
+    .acudir-lista ul {
+      padding-left: 1.5rem;
+    }
+    
+    .acudir-lista li {
+      margin-bottom: 0.8rem;
+    }
+    
+    .respeto-consejos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .consejo-item {
+      background: rgb(195, 200, 253);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .consejo-item h4 {
+      color: #74b9ff;
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo-container"></div>
+     <img src="imagenes/Logo K voces y A (1).png" alt="Logo Voces libres"  class="logo-img"> 
+      <h1 class="logo">Voces Libres</h1>
+    </div>
+    <ul class="nav-list">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="actividades.html">Actividades</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contáctanos</a></li>
+    </ul>
+  </nav>
+
+ <!-- SECIÓN PRINCIPAL -->
+<section class="introduccion">
+    <p style="font-size: 20px; line-height: 1.7;">
+        Voces Libres es una página en la que todos las personas, desde niños hasta adultos, deben saber que la igualdad de género hace referencia a que todos tienen los mismos derechos sin importar su género, nacionalidad, raza, estrato social, entre otros.
+        Todas las personas merecen respeto; pero no siempre fue así. Un claro ejemplo son las personas que pertenecen a la comunidad LGBTIQ+. Ellos desde hace años han venido siendo discriminados; pero, hoy en día, el Artículo 43 estipulado en la Constitución Política de Colombia, establece que "La mujer y el hombre tienen iguales derechos y oportunidades". Otro artículo, es el Artículo 13, el cual consagra la igualdad de todas las personas ante la ley, sin discriminación por sexo.
+    </p>
+</section>
+
+   
+    <!-- SECCIÓN DE CONCEPTOS BÁSICOS CON CUADROS INDIVIDUALES -->
+    <section class="conceptos-tematicos">
+      <h2>Conceptos Básicos</h2>
+      
+      <div class="concepto-tema verde">
+        <h3>Equidad de género</h3>
+         <p style="font-size: 20px; line-height: 1.7;">
+        Equidad de género se refiere a la justicia y la igualdad en el trato, las oportunidades y los derechos entre mujeres y hombres, reconociendo sus diferencias y necesidades específicas. No se trata de que todos sean iguales, sino de que cada persona tenga acceso a las mismas posibilidades para desarrollarse y participar plenamente en la sociedad.
+        </p>
+      </div>
+      
+      <div class="concepto-tema morado">
+        <h3>Igualdad en la escuela</h3>
+         <p style="font-size: 20px; line-height: 1.7;">
+        Igualdad en la escuela significa que todos los estudiantes, sin importar su género, raza, religión, discapacidad, origen social o cualquier otra característica, tienen las mismas oportunidades para aprender, participar y desarrollarse plenamente. Esto incluye acceso a recursos, trato justo por parte de los docentes y la posibilidad de expresar sus ideas y talentos sin discriminación.
+      </p>
+      </div>
+      
+      <div class="concepto-tema rosado">
+        <h3>Participación de hombres y mujeres</h3>
+        <p style="font-size: 20px; line-height: 1.7;">
+        Las mujeres luchan por el reconocimiento de sus derechos, acceso a oportunidades y el fin de la discriminación y la violencia de género. Su participación activa en todos los ámbitos (educación, trabajo, política, familia) es clave para visibilizar desigualdades y generar cambios.
+      </p>
+      <p style="font-size: 20px; line-height: 1.7;">
+        Los hombres tienen un papel fundamental como aliados, promoviendo el respeto, cuestionando y cambiando las normas tradicionales que perpetúan desigualdades. Al compartir responsabilidades en el hogar, apoyar a las mujeres y educar a futuras generaciones en igualdad, ayudan a construir sociedades más justas.
+      </p>
+      </div>
+      
+      <div class="concepto-tema azul">
+        <h3>Derechos humanos y no discriminación</h3>
+         <p style="font-size: 20px; line-height: 1.7;">
+        La igualdad de género está directamente vinculada a los derechos humanos, ya que todos los seres humanos, sin importar su género, tienen derecho a vivir con dignidad, libertad y respeto. Esto implica que mujeres, hombres y personas de cualquier identidad de género deben gozar de las mismas oportunidades, protección y trato justo.
+      </p>
+       <p style="font-size: 20px; line-height: 1.7;">
+        La no discriminación es un principio fundamental de los derechos humanos que prohíbe cualquier trato desigual o injusto basado en características como el género. En el contexto de la igualdad de género, significa eliminar barreras, prejuicios y prácticas que excluyen o perjudican a las personas por ser mujeres, hombres o pertenecer a otro género.
+      </p>
+      </div>
+    </section>
+  <main>
+    <section class="contenido">
+      <h2>¿Por qué hablar de igualdad?</h2>
+      <div class="bloques">
+        <div class="bloque rosado">
+           <p style="font-size: 20px; line-height: 1.7;">
+          América Latina y el Caribe es la región del planeta con más desigualdad, discriminación y violencia de género. Esto afecta directamente a millones de niñas, niños y adolescentes.
+        </p>
+         <p style="font-size: 20px; line-height: 1.7;">
+          La igualdad de género no solo es un derecho humano fundamental, sino la base para construir sociedades justas, inclusivas y sostenibles.
+        </p>
+         <p style="font-size: 20px; line-height: 1.7;">
+          En la actualidad, la igualdad de género se reconoce como un objetivo principal a nivel mundial. Muchos países han avanzado en leyes que garantizan el acceso de mujeres y hombres a la educación, el trabajo, la política y la vida social en condiciones justas.
+        </P>
+         <p style="font-size: 20px; line-height: 1.7;">
+         También buscan eliminar la discriminación y las desigualdades que históricamente han afectado a las mujeres y a las personas de diversas identidades de género.
+        </p>
+        </div>
+        <div class="bloque video">
+          <video controls width="100%" style="max-width: 600px;">
+            <source src="imagenes/Igualdad de género presentado por Puros Cuentos Saludables - Puros Cuentos Saludables (720p, h264).mp4" type="video/mp4">
+            Tu navegador no soporta el video.
+          </video>
+          <h3>¡Participa!</h3>
+          <p>Descubre nuestras actividades interactivas sobre igualdad de género</p>
+          <a href="actividades.html" class="btn">Ver Actividades</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECCIÓN DE CONCEPTOS PARA LA SOPA DE LETRAS -->
+    <section class="conceptos">
+      <h2>Conceptos Clave sobre Igualdad</h2>
+      <div class="bloque morado">
+         <p style="font-size: 20px; line-height: 1.7;">
+        <h3>Palabras claves que deberías de tener en cuenta:</h3>
+        </p>
+        <div class="conceptos-grid">
+          <div class="concepto-item">
+            <h4>Igualdad 💏</h4>
+             <p style="font-size: 20px; line-height: 1.7;">
+            Principio que reconoce a todas las personas como iguales en derechos y dignidad.
+          </p>
+          </div>
+          <div class="concepto-item">
+            <h4>Género 🌈</h4>
+             <p style="font-size: 20px; line-height: 1.7;">
+            Construcción social y cultural que define roles, comportamientos y expectativas para hombres y mujeres.
+          </p>
+          </div>
+          <div class="concepto-item">
+            <h4>Feminismo 👯‍♀️</h4>
+             <p style="font-size: 20px; line-height: 1.7;">
+            Movimiento que busca la igualdad de derechos entre hombres y mujeres.
+          </p>
+          </div>
+          <div class="concepto-item">
+            <h4>Derechos 🧑‍⚖️</h4>
+             <p style="font-size: 20px; line-height: 1.7;">
+           Privilegios y libertades fundamentales que corresponden a todas las personas por igual.
+          </p>
+          </div>
+          <div class="concepto-item">
+            <h4>Sororidad ♀️</h4>
+             <p style="font-size: 20px; line-height: 1.7;">
+           Solidaridad entre mujeres en contextos de discriminación sexual.
+          </p>
+          </div>
+          <div class="concepto-item">
+            <h4>Equidad 👩‍⚕️👨‍⚕️</h4>
+             <p style="font-size: 20px; line-height: 1.7;">
+            Justicia en el tratamiento que considera las diferencias para lograr igualdad real.
+          </p>
+          </div>
+        </div>
+        <a href="actividades.html#sopa" class="btn">Jugar Sopa de Letras</a>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: CÓMO ACTUAR Y A QUIÉN ACUDIR -->
+    <section class="contenido">
+      <h2>Cómo actuar y a quién acudir en caso de un problema.</h2>
+      <div class="bloques">
+        <div class="bloque azul">
+          <h3>¿Qué hacer en casos de discriminación o violencia de género?</h3>
+          <p style="font-size: 20px; line-height: 1.7;">
+          Si experimentas o presencias situaciones de discriminación o violencia de género, es importante que sepas que no estás solo/a y que existen recursos para ayudarte:
+        </p>
+          
+          <div class="acudir-lista">
+            <h3>¿A dónde puedes acudir?</h3>
+            <ul>
+              <li><strong>Autoridades escolares:</strong> Director/a, orientador/a, tutor/a o profesor/a de confianza</li>
+              <li><strong>Líneas de ayuda:</strong> Líneas telefónicas de apoyo contra la violencia de género 155 </li>
+              <li><strong>Centros de salud:</strong> Médicos, psicólogos o trabajadores sociales pueden proporcionar ayuda</li>
+              <li><strong>Organizaciones especializadas:</strong> Asociaciones y colectivos que trabajan por la igualdad</li>
+              <li><strong>Fuerzas de seguridad:</strong> En casos graves, la policía puede intervenir y proteger</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="bloque verde">
+          <h3>Pasos para actuar ante una situación de desigualdad</h3>
+         <ol>
+    <li>Identifica y reconoce la situación como injusta</li>
+    <li>Busca apoyo en personas de confianza</li>
+    <li>Documenta lo ocurrido si es posible</li>
+    <li>Informa a las autoridades correspondientes</li>
+    <li>Participa en acciones colectivas para generar cambio</li>
+    <li>Cuida tu salud emocional durante el proceso</li>
+</ol>
+<p style="font-size: 20px; line-height: 1.7;">
+          Recuerda que denunciar no solo te ayuda a ti, sino que contribuye a crear entornos más seguros para todas las personas.
+          </p>
+         <img src="imagenes/imagen 4.png" alt="familia" width="400" height="300">
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: RESPETO EN REDES SOCIALES Y ENTORNO ESCOLAR -->
+    <section class="contenido">
+      <h2>Respeto en redes sociales y entorno escolar</h2>
+      <div class="bloque morado">
+        <h3>Promoviendo espacios seguros e inclusivos</h3>
+        <p style="font-size: 20px; line-height: 1.7;">
+        El respeto y la igualdad deben practicarse en todos los ámbitos, tanto físicos como digitales. Aquí te damos algunas recomendaciones:
+      </p>
+        
+        <div class="respeto-consejos">
+          <div class="consejo-item">
+            <h4>💻 En redes sociales</h4>
+            <ul>
+              <li>Piensa antes de publicar o comentar</li>
+              <li>No difundas contenido sexista o discriminatorio</li>
+              <li>Respeta la privacidad e imagen de los demás</li>
+              <li>Denuncia el acoso y la violencia digital</li>
+              <li>Promueve contenidos que fomenten la igualdad</li>
+            </ul>
+          </div>
+          
+          <div class="consejo-item">
+            <h4>🏫 En el entorno escolar</h4>
+            <ul>
+              <li>Respeta a todos tus compañeros por igual</li>
+              <li>Intervén si presencias situaciones de acoso</li>
+              <li>Evita lenguaje sexista y estereotipos dañinos</li>
+              <li>Participa en actividades que promuevan la igualdad</li>
+              <li>Apoya a quienes puedan sentirse excluidos</li>
+            </ul>
+          </div>
+          
+          <div class="consejo-item">
+            <h4>🤝 En la comunidad</h4>
+            <ul>
+              <li>Cuestiona los roles de género tradicionales</li>
+              <li>Promueve la participación equitativa</li>
+              <li>Rechaza cualquier forma de discriminación</li>
+              <li>Educa a otros sobre la importancia del respeto</li>
+              <li>Celebra la diversidad como un valor positivo</li>
+            </ul>
+          </div>
+        </div>
+        <p style="font-size: 20px; line-height: 1.7;">
+        Crear entornos respetuosos es responsabilidad de todos. Pequeñas acciones diarias pueden generar grandes cambios.
+      </p>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: MODELOS POSITIVOS -->
+    <section class="contenido">
+      <h2>Modelos positivos: Mujeres y hombres que inspiran</h2>
+      <div class="bloque rosado">
+        <h3>Historias de logros y superación</h3>
+        <p style="font-size: 20px; line-height: 1.7;">
+        Conocer personas que han roto estereotipos y superado barreras nos inspira a seguir avanzando hacia la igualdad. Estos son algunos ejemplos:
+      </p>
+        
+        <div class="modelos-grid">
+          <div class="modelo-card">
+            <h4>Eleanor Roosevelt👩‍🔬</h4>
+            <img src="imagenes/imagen 6.jpg" alt="Eleanor Roosevelt" width="250" height="188">
+            <p style="font-size: 20px; line-height: 1.3;">
+            La escritora y ex primera dama estadounidense jugó un papel fundamental en la elaboración y aprobación del texto y fue la impulsora entre las mujeres que lucharon por la igualdad en la Declaración Universal de los Derechos Humanos.
+            </p>
+          </div>
+          
+          <div class="modelo-card">
+            <h4>Hansa Mehta👩‍🌾</h4>
+            <img src="imagenes/imagene 8.jpeg" alt="Hansa Mehta">
+            <p style="font-size: 20px; line-height: 1.3;">
+            Esta activista, educadora social, escritora y política defendió que el texto incluyera un lenguaje inclusivo, En 1946 presidió la organización All India Women's Conference, fundada para promover la educación de las mujeres y niñas.
+            </p>
+          </div>
+          
+          <div class="modelo-card">
+            <h4>Bodil Begtrup🧖‍♀️</h4>
+            <img src="imagenes/imagen 9.jpg" alt=">Bodil Begtrup">
+            <p style="font-size: 20px; line-height: 1.3;">
+            Bodil propuso también incluir los derechos de las minorías en el artículo 26 sobre el derecho a la educación, pero finalmente sus ideas no fueron tenidas en cuenta.
+            </p>
+          </div>
+          
+          <div class="modelo-card">
+            <h4>Justin Baldoni🧑‍⚖️</h4>
+            <img src="imagenes/imagen 10.jpg" alt="Justin Baldoni">
+            <p style="font-size: 20px; line-height: 1.3;">
+            conocido por la serie Jane the Virgin, decidió usar su fama para hablar de cómo la sociedad enseña a los hombres a reprimir emociones y perpetuar estereotipos de género. En su TED Talk "Why I’m done trying to be ‘man enough’".
+            </p>
+          </div>
+          
+          <div class="modelo-card">
+            <h4>HeForShe👦</h4>
+            <img src="imagenes/imagen 11.jpeg" alt="HeForShe">
+            <p style="font-size: 20px; line-height: 1.3;">
+            En 2014, la ONU lanzó la campaña HeForShe. Uno de los primeros en sumarse fue Barack Obama, expresidente de Estados Unidos. La campaña HeForShe busca involucrar a hombres y niños como defensores de la igualdad de género.</p>
+          </div>
+
+          <div class="modelo-card">
+            <h4>Ramón Flecha🧖‍♀️</h4>
+            <img src="imagenes/imagen12.jpg" alt="Ramón Flecha">
+            <p style="font-size: 20px; line-height: 1.3;">
+            Es un investigador que ha trabajado en proyectos educativos sobre igualdad de género en España y América Latina. Creó las Comunidades de Aprendizaje, donde se fomenta la participación equitativa entre hombres y mujeres en la escuela y en la vida social.</p>
+          </div>
+        </div>  
+        
+        <p>Estas historias nos recuerdan que el cambio es posible cuando perseveramos y creemos en la igualdad de oportunidades para todas las personas.</p>
+      </div>
+    </section>
+
+
+    <!-- SECCIÓN DE CINTIA -->
+     <section class="personajes-section">
+      <h2>Nuestros Personajes</h2>
+       <h3>Carlos</h3>
+       <p style="font-size: 20px; line-height: 1.7;">
+          Carlos se enfoca en la importancia de la educación y el respeto a la diversidad.
+        </p>
+      <div class="personaje-card">
+        <img src="imagenes/ChatGPT Image 17 sept 2025, 12_18_59.png" alt="Avatar Carlos" class="avatar-img">
+        <div class="personaje-info">
+        </div>
+      </div>
+      <div class="personaje-card">
+         <h3>Cintia</h3>
+         <p style="font-size: 20px; line-height: 1.7;">
+          Cintia inspira a los más jóvenes con historias de niñas y niños líderes que han hecho un cambio en su comunidad.
+        </p>
+        <img src="imagenes/imagen niña.png" alt="Avatar Cintia" class="avatar-img">
+        <div class="personaje-info">
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECCIÓN DE ACTIVIDADES -->
+    <section class="actividades-home">
+      <h2>Nuestras Actividades Interactivas</h2>
+      <div class="bloques">
+        <div class="bloque azul actividad-card">
+          <h3>Sopa de Letras</h3>
+          <p style="font-size: 20px; line-height: 1.7;">
+          Encuentra palabras relacionadas con igualdad de género mientras aprendes su significado.
+        </p>
+          <ul>
+            <li>8 palabras clave</li>
+            <li>Definiciones incluidas</li>
+            <li>Diversos niveles de dificultad</li>
+          </ul>
+          <a href="actividades.html#sopa" class="btn">Jugar ahora</a>
+        </div>
+        <div class="bloque verde actividad-card">
+          <h3>Quiz de Conocimiento</h3>
+          <p style="font-size: 20px; line-height: 1.7;">
+          Pon a prueba lo que sabes sobre igualdad con nuestro cuestionario interactivo.
+        </p>
+          <ul>
+            <li>10 preguntas fundamentales</li>
+            <li>Retroalimentación inmediata</li>
+            <li>Temas diversos</li>
+          </ul>
+          <a href="actividades.html#quiz" class="btn">Comenzar quiz</a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="testimonios">
+      <h2>Lo que dicen nuestras voces</h2>
+      <div class="bloques">
+        <div class="bloque rosado">
+          <p style="font-size: 20px; line-height: 1.7;">
+          "Gracias a este espacio entendí lo importante que es respetar las diferencias."<br>- María, 14 años
+        </p>
+        </div>
+        <div class="bloque azul">
+          <p style="font-size: 20px; line-height: 1.7;">
+          "Aprendí sobre igualdad de forma divertida con los juegos."<br>- Juan, 12 años
+        </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="redes-sociales">
+        <h3>Síguenos</h3>
+        <div class="redes">
+          <a href="https://whatsapp.com/channel/0029VbBk6fp1HspqADhPJh2y" target="_blank">
+            <img src="imagenes/whatsapp.png" alt="WhatsApp">
+          </a>
+          <a href="https://www.facebook.com/share/178E8FmNDa/" target="_blank">
+            <img src="imagenes/facebook.png" alt="Facebook">
+          </a>
+          <a href="https://www.instagram.com/k_voces_libres_a?igsh=MWJ4Mm51ZWkwbzJ6Mw==" target="_blank">
+            <img src="imagenes/instagram.png" alt="Instagram">
+          </a>
+        </div>
+      </div>
+      
+
+    <div class="copyright">
+      <p>&copy; 2025 Voces Libres. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
