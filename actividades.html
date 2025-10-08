@@ -1,26 +1,253 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Actividades | K Voces Libres A</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voces Libres por la Igualdad</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ==================================== */
+        /* ESTILOS GLOBALES (Gris Claro Pastel con Imagen) */
+        /* ==================================== */
+        body {
+            /* Fondo gris claro pastel suave */
+            background-color: #EAEAEA; 
+            /* Imagen educativa de fondo (cambia la URL/ruta a tu imagen) */
+            background-image: url('imagenes/fondo-educativo.jpg'); 
+            background-size: cover; /* Ajusta el tamaño de la imagen */
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Mantiene la imagen fija al hacer scroll */
+            background-blend-mode: soft-light; /* Mezcla el color gris con la imagen */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ==================================== */
+        /* ESTILOS DE NAVBAR (Fondo Negro, Logo Grande, Texto Grande) */
+        /* ==================================== */
+        nav {
+            background-color: #faf5f5; /* Fondo Negro */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 10px; /* Un poco de espacio en los lados */
+            box-shadow: 0 4px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 70px; /* Logo un poco más grande (puedes ajustar) */
+            height: 70px;
+            border-radius: 50%; /* Si quieres que el logo sea redondo */
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .logo {
+            color: #000000; /* Título en blanco para contraste */
+            font-size: 2.3em; /* Título grande */
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-list li {
+            margin-left: 25px; /* Más separación entre enlaces */
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: #000000; /* Texto en blanco para contraste */
+            font-size: 1.3em; /* Texto de navegación un poco más grande */
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-list a:hover {
+            color: #f78fb3; /* Color de ejemplo para hover (rosado) */
+        }
+        
+        /* ==================================== */
+        /* ESTILOS ADICIONALES (Secciones de Contenido) */
+        /* ==================================== */
+
+        /* Estilos adicionales para los nuevos cuadros de conceptos */
+        .conceptos-tematicos {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 40px auto; /* Agrega más margen superior e inferior */
+            background-color: rgba(250, 200, 200, 0.9); /* Fondo blanco semi-transparente para contenido */
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .conceptos-tematicos h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2d3436;
+            border-bottom: 2px solid #f9afc9;
+            padding-bottom: 0.5rem;
+        }
+        
+        .concepto-tema {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .concepto-tema:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(159, 158, 158, 0.1);
+        }
+        
+        .concepto-tema h3 {
+            margin-top: 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+            padding-bottom: 0.5rem;
+            color: rgb(240, 215, 215);
+        }
+        
+        /* Nota: Se han ajustado los colores de texto de los cuadros temáticos para mejor legibilidad */
+        .concepto-tema.verde { background: #55efc4; color: #2d3436; }
+        .concepto-tema.verde h3 { color: #2d3436; border-bottom: 1px solid rgba(45, 52, 54, 0.3); }
+        
+        .concepto-tema.rosado { background: #f78fb3; color: #ffffff; } /* Texto blanco para mejor contraste */
+        .concepto-tema.rosado h3 { color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+
+        .concepto-tema.azul { background: #74b9ff; color: #ffffff; } /* Texto blanco para mejor contraste */
+        .concepto-tema.azul h3 { color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+
+        .concepto-tema.morado { background: #a29bfe; color: white; }
+        .concepto-tema.morado h3 { color: white; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+
+        /* Estilos para las nuevas secciones */
+        .modelos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .modelo-card {
+            background: rgb(0, 0, 0);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+        
+        .modelo-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .modelo-card h4 {
+            color: #f78fb3;
+            margin-top: 0;
+            border-bottom: 2px solid #f78fb3;
+            padding-bottom: 0.5rem;
+        }
+        
+        .acudir-lista {
+            background: rgb(165, 217, 249);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .acudir-lista h3 {
+            color: #cac7c8;
+            margin-top: 0;
+        }
+        
+        .acudir-lista ul {
+            padding-left: 0;
+            list-style-position: inside;
+            text-align: left;
+            display: inline-block;
+        }
+        
+        .acudir-lista li {
+            margin-bottom: 0.8rem;
+            text-align: left;
+        }
+        
+        .respeto-consejos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .consejo-item {
+            background: rgb(195, 200, 253);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .consejo-item h4 {
+            color: #6d9ccb;
+            margin-top: 0;
+        }
+        
+        .consejo-item ul {
+            padding-left: 0;
+            list-style-position: inside;
+            text-align: left;
+            display: inline-block;
+        }
+        
+        .consejo-item li {
+            text-align: left;
+        }
+        
+        /* Centrar listas ordenadas */
+        .bloque.verde ol {
+            padding-left: 0;
+            list-style-position: inside;
+            text-align: center;
+        }
+        
+        .bloque.verde li {
+            text-align: left;
+            display: inline-block;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 0.5rem;
+        }
+    </style>
 </head>
 <body>
-
-   <!-- NAVBAR -->
-  <nav>
-    <div class="logo-container"></div>
-     <img src="imagenes/Logo K voces y A (1).png" alt="Logo Voces libres"  class="logo-img"> 
-      <h1 class="logo">Voces Libres</h1>
-    </div>
-    <ul class="nav-list">
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="actividades.html">Actividades</a></li>
-      <li><a href="nosotros.html">Nosotros</a></li>
-      <li><a href="contacto.html">Contáctanos</a></li>
-    </ul>
-  </nav>
+ <nav>
+        <div class="logo-container">
+             <img src="imagenes/Imagen de WhatsApp 2025.jpg" alt="Logo Voces libres" class="logo-img"> 
+            <h1 class="logo">Voces Libres</h1>
+        </div>
+        <ul class="nav-list">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="actividades.html">Actividades</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html">Contáctanos</a></li>
+        </ul>
+    </nav>
+</body>
+</html>
 
   <!-- MENÚ INTERNO DE ACTIVIDADES -->
   <section class="menu-interno">
@@ -637,6 +864,7 @@
     </script>
 </body>
 </html>
+
   <!-- QUIZ -->
   <section id="quiz" class="actividad sopa-oculta">
     <h2>Quiz sobre Igualdad de Género</h2>

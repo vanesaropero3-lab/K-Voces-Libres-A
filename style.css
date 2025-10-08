@@ -1,18 +1,18 @@
-/* Estilos generales */
+/* Estilos generales actualizados */
 body {
   font-family: 'Arial', sans-serif;
   margin: 0;
   padding: 0;
-  background: #fff;
-  color: #333;
+  background: #FFFDFA;
+  color: #2D3748;
   line-height: 1.6;
   overflow-x: hidden;
 }
 
-/* Estilos del menú de navegación */
+/* Estilos del menú de navegación actualizados */
 nav {
-  background: #febdd4;
-  color: white;
+  background: #A8D8EA; /* Azul pastel suave */
+  color: #2D3748;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -23,12 +23,7 @@ nav {
   flex-wrap: wrap;
 }
 
-.logo {
-  font-size: 1.5rem;
-  font-weight: bold;
-  z-index: 1001;
-  margin: 0;
-}
+
 /* Ajustar tamaño del logo en la barra de navegación */
 nav img {
   width: 60px;
@@ -57,7 +52,7 @@ nav ul {
 }
 
 nav ul li a {
-  color: white;
+  color: #2D3748;
   text-decoration: none;
   padding: 0.5rem 1rem;
   border-radius: 4px;
@@ -66,7 +61,7 @@ nav ul li a {
 
 nav ul li a:hover, 
 nav ul li a.activo {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.5);
 }
 
 /* Secciones generales */
@@ -82,40 +77,36 @@ h1, h2, h3 {
 
 h2 {
   margin-top: 2rem;
-  border-bottom: 2px solid #fcc6d9;
+  border-bottom: 2px solid #FFB6C1; /* Rosa pastel */
   padding-bottom: 0.5rem;
 }
 
-/* Bloques de contenido */
-.bloques {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: center;
-  max-width: 900px; /* Limita el ancho */
-  margin: 1rem auto; /* Centra horizontalmente */
-  padding: 1rem;
-}
+/* PALETA DE COLORES PASTEL ACTUALIZADA */
+.rosado { background: #FFB6C1; color: #2D3748; } /* Rosa pastel */
+.azul { background: #A8D8EA; color: #2D3748; } /* Azul pastel */
+.verde { background: #B5EAD7; color: #2D3748; } /* Verde pastel */
+.morado { background: #C7CEEA; color: #2D3748; } /* Lila pastel */
+.amarillo { background: #FFDAC1; color: #2D3748; } /* Melocotón pastel */
+.turquesa { background: #B5EAD7; color: #2D3748; } /* Turquesa pastel */
 
-.bloque {
-  padding: 1.5rem;
-  flex: 1;
-  border-radius: 8px;
-  min-width: 100px;
+/* Botones actualizados */
+button, .btn {
+  background: #FFB6C1; /* Rosa pastel */
+  color: #2D3748;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
   text-align: center;
-  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: 5px;
+  font-weight: bold;
 }
 
-.bloque:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+button:hover, .btn:hover {
+  background: #FF9AA2; /* Rosa pastel más oscuro */
 }
-
-.rosado { background: #f78fb3; color: white; }
-.azul { background: #74b9ff; color: white; }
-.verde { background: #55efc4; color: #2d3436; }
-.morado { background: #a29bfe; color: white; }
-
 /* Video */
 .video iframe {
   width: 100%;
@@ -145,27 +136,12 @@ textarea {
   min-height: 100px;
 }
 
-button, .btn {
-  background: #74b9ff;
-  color: white;
-  border: none;
-  cursor: pointer;
-  transition: background 0.3s;
-  text-decoration: none;
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  text-align: center;
-}
-
-button:hover, .btn:hover {
-  background: #0984e3;
-}
-
-/* Footer */
+/* Footer actualizado */
 footer {
-  background: #ff8bb4;
+  background: #A8D8EA; /* Azul pastel */
   padding: 1rem;
   text-align: center;
+  color: #2D3748;
 }
 
 .redes {
@@ -181,39 +157,27 @@ footer {
   height: 30px;
   transition: transform 0.3s;
   border-radius: 10px; /* Bordes redondeados */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Sombra suave */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
 }
-
-
 
 .redes a img:hover {
   transform: scale(1.1);
 }
-
-/* Estilos para las actividades */
-.menu-interno {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  padding: 1rem;
-  background: #f1f2f6;
-  flex-wrap: wrap;
-}
-
+/* Estilos para actividades actualizados */
 .menu-interno button {
   padding: 10px 15px;
-  background: #74b9ff;
+  background: #FFB6C1; /* Rosa pastel */
   border: none;
   border-radius: 5px;
-  color: white;
+  color: #2D3748;
   cursor: pointer;
   transition: background 0.3s;
+  font-weight: bold;
 }
 
 .menu-interno button.active {
-  background: #0984e3;
+  background: #FF9AA2; /* Rosa pastel más oscuro */
 }
-
 /* Estilos específicos para actividades (sopa, crucigrama, quiz) */
 .sopa-container, .crucigrama-container, .quiz-container {
   max-width: 1000px;
@@ -387,76 +351,40 @@ footer {
   border-radius: 5px;
 }
 
-/* Estilos para quiz */
-.quiz-container {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-#pregunta-actual {
-  font-size: 18px;
-  color: #636e72;
-  margin-bottom: 10px;
-}
-
-.pregunta {
-  font-size: 22px;
-  font-weight: bold;
-  margin-bottom: 30px;
-  color: #2d3436;
-  padding: 0 15px;
-}
-
-.opciones {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 15px;
-  margin: 0 auto 30px;
-  max-width: 600px;
-}
-
+/* Estilos para quiz actualizados */
 .opcion {
   padding: 15px;
-  background: #74b9ff;
-  color: white;
+  background: #C7CEEA; /* Lila pastel */
+  color: #2D3748;
   border-radius: 8px;
   cursor: pointer;
   transition: background 0.3s;
+  margin-bottom: 10px;
 }
 
 .opcion:hover {
-  background: #0984e3;
+  background: #B5BCE1; /* Lila pastel más oscuro */
 }
 
 .opcion.seleccionada {
-  background: #00b894;
+  background: #B5EAD7; /* Verde pastel */
 }
 
 .btn-siguiente {
   padding: 12px 25px;
-  background: #0984e3;
-  color: white;
+  background: #FFB6C1; /* Rosa pastel */
+  color: #2D3748;
   border: none;
   border-radius: 5px;
   font-size: 16px;
   cursor: pointer;
   transition: background 0.3s;
   margin-top: 20px;
+  font-weight: bold;
 }
 
 .btn-siguiente:hover {
-  background: #0767b3;
-}
-
-.resultado {
-  margin-top: 30px;
-  font-size: 20px;
-  font-weight: bold;
-  color: #00b894;
-  padding: 15px;
-  background: #f1f2f6;
-  border-radius: 8px;
+  background: #FF9AA2; /* Rosa pastel más oscuro */
 }
 
 /* Numeración para las palabras del crucigrama */
@@ -469,13 +397,14 @@ footer {
   color: #333;
 }
 .btn-siguiente:disabled {
-  background: #b2bec3;
+  background: #D3D3D3; /* Gris claro */
   cursor: not-allowed;
 }
 
 .btn-siguiente:disabled:hover {
-  background: #b2bec3;
+  background: #D3D3D3; /* Gris claro */
 }
+
 /* ESTILOS PARA LA SECCIÓN DE CONCEPTOS */
 .conceptos {
   padding: 2rem;
@@ -496,10 +425,11 @@ footer {
 }
 
 .concepto-item {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.7);
   padding: 1.2rem;
   border-radius: 8px;
   transition: transform 0.3s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .concepto-item:hover {
@@ -507,17 +437,18 @@ footer {
 }
 
 .concepto-item h4 {
-  color: #fff;
+  color: #6e88b5;
   margin-top: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid rgba(168, 216, 234, 0.5); /* Azul pastel */
   padding-bottom: 0.5rem;
 }
+
 
 /* ESTILOS PARA LA SECCIÓN DE CINTIA */
 .avatar-section {
   text-align: center;
   padding: 3rem 2rem;
-  background: #f8f9fa;
+  background: #F5F5F5;
 }
 
 .avatar-container {
@@ -535,14 +466,13 @@ footer {
   width: 100%;
   height: auto;
   border-radius: 50%;
-  border: 5px solid #f78fb3;
+  border: 5px solid #FFB6C1; /* Rosa pastel */
 }
 
 .avatar-descripcion {
   text-align: left;
   max-width: 500px;
 }
-
 /* ESTILOS PARA ACTIVIDADES EN HOME */
 .actividades-home {
   padding: 2rem;
@@ -650,46 +580,3 @@ footer {
   color: #333 !important;
 }
 
-/* Específicamente para los títulos en cuadros verdes */
-.concepto-tema.verde h3 {
-  color: #2d3436 !important;
-  border-bottom: 1px solid rgba(45, 52, 54, 0.3) !important;
-}
-
-/* Para elementos de lista */
-.acudir-lista li,
-.consejo-item li,
-.actividad-card li {
-  color: #333 !important;
-}
-
-/* Para mantener el color blanco en fondos oscuros */
-.bloque.rosado,
-.bloque.azul, 
-.bloque.morado,
-.concepto-tema.rosado,
-.concepto-tema.azul,
-.concepto-tema.morado {
-  color: white !important;
-}
-
-/* Asegurar que los textos dentro de las tarjetas sean visibles */
-.modelo-card p,
-.acudir-lista p,
-.consejo-item p,
-.actividad-card p {
-  color: #333 !important;
-}
-
-/* Para los títulos en tarjetas blancas */
-.modelo-card h4,
-.acudir-lista h3,
-.consejo-item h4,
-.actividad-card h3 {
-  color: inherit !important;
-}
-
-.modelo-card img {
-  width: 150px;
-  height: auto;
-}
