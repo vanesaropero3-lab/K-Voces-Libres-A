@@ -231,38 +231,53 @@
             max-width: 500px;
             margin-bottom: 0.5rem;
         }
-    </style>
-</head>
-<body>
- <nav>
-        <div class="logo-container">
-             <img src="imagenes/Imagen de WhatsApp 2025.jpg" alt="Logo Voces libres" class="logo-img"> 
-            <h1 class="logo">Voces Libres</h1>
-        </div>
-        <ul class="nav-list">
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="actividades.html">Actividades</a></li>
-            <li><a href="nosotros.html">Nosotros</a></li>
-            <li><a href="contacto.html">Contáctanos</a></li>
-        </ul>
-    </nav>
-</body>
-</html>
 
-  <!-- MENÚ INTERNO DE ACTIVIDADES -->
-  <section class="menu-interno">
-    <button onclick="mostrarActividad('sopa')" class="active">Sopa de Letras</button>
-    <button onclick="mostrarActividad('quiz')">Quiz</button>
-  </section>
-
-  <!-- SOPA DE LETRAS -->
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sopa de Letras - Igualdad de Género</title>
-    <style>
+        /* ==================================== */
+        /* ESTILOS PARA LAS ACTIVIDADES */
+        /* ==================================== */
+        
+        .menu-interno {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .menu-interno button {
+            padding: 10px 20px;
+            background-color: #f78fb3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-interno button:hover {
+            background-color: #e67e9f;
+            transform: scale(1.05);
+        }
+        
+        .menu-interno button.active {
+            background-color: #6a5acd;
+        }
+        
+        .actividad {
+            display: none;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .actividad.activa {
+            display: block;
+        }
+        
+        /* ==================================== */
+        /* ESTILOS PARA LA SOPA DE LETRAS */
+        /* ==================================== */
+        
         .sopa-activa {
             background: linear-gradient(135deg, #a8d8ea 0%, #ffd6e7 100%);
             padding: 30px;
@@ -494,11 +509,374 @@
                 grid-template-rows: repeat(15, 25px);
             }
         }
+
+        /* ==================================== */
+        /* ESTILOS PARA EL QUIZ */
+        /* ==================================== */
+        
+        .quiz-activo {
+            background: linear-gradient(135deg, #f8d7e3, #e6a8c5);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            color: #000000;
+        }
+
+        /* Animaciones para el quiz - Con colores rosado pastel oscuro y texto negro */
+        .quiz-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8d7e3, #e6a8c5);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 2px solid #d48bb1;
+        }
+
+        .contador-pregunta {
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            display: inline-block;
+            animation: latido 2s infinite ease-in-out;
+            border: 1px solid #d48bb1;
+            background-color: #f8d7e3;
+            color: #000000;
+        }
+
+        @keyframes latido {
+            0%, 100% { 
+                transform: scale(1); 
+                opacity: 1;
+            }
+            50% { 
+                transform: scale(1.05); 
+                opacity: 0.9;
+            }
+        }
+
+        .animacion-entrada {
+            animation: entradaSuave 0.8s ease-out;
+        }
+
+        @keyframes entradaSuave {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animacion-opciones {
+            animation: despliegueOpciones 0.6s ease-out 0.3s both;
+        }
+
+        @keyframes despliegueOpciones {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .opciones {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .opcion {
+            padding: 1.2rem 1.5rem;
+            background-color: #f8d7e3;
+            border: 2px solid #d48bb1;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            text-align: left;
+            color: #000000;
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+        }
+
+        .opcion:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 139, 177, 0.3);
+            background-color: #e6a8c5;
+        }
+
+        .opcion.seleccionada {
+            animation: seleccion 0.4s ease;
+            background-color: #d48bb1;
+            color: #000000;
+        }
+
+        @keyframes seleccion {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.03);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .opcion.correcta {
+            animation: correcta 0.6s ease;
+            background-color: #a8e6cf;
+            border-color: #66bb93;
+            color: #000000;
+        }
+
+        @keyframes correcta {
+            0% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.05);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.03);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .opcion.incorrecta {
+            animation: incorrecta 0.6s ease;
+            background-color: #ffb3ba;
+            border-color: #ff8a95;
+            color: #000000;
+        }
+
+        @keyframes incorrecta {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-5px);
+            }
+            50% {
+                transform: translateX(5px);
+            }
+            75% {
+                transform: translateX(-5px);
+            }
+        }
+
+        .animacion-boton {
+            animation: apareceBoton 0.5s ease-out 0.5s both;
+        }
+
+        @keyframes apareceBoton {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-siguiente {
+            display: block;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #d48bb1;
+            background-color: #e6a8c5;
+            color: #000000;
+        }
+
+        .btn-siguiente:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 139, 177, 0.4);
+            background-color: #d48bb1;
+            color: #000000;
+        }
+
+        .btn-siguiente:active {
+            transform: translateY(0);
+        }
+
+        .btn-siguiente:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            background-color: #f8d7e3;
+        }
+
+        .animacion-resultado {
+            animation: resultadoEntrada 0.8s ease-out;
+        }
+
+        @keyframes resultadoEntrada {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            70% {
+                transform: scale(1.05) translateY(-5px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .resultado {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid #d48bb1;
+            background-color: #e6a8c5;
+            color: #000000;
+        }
+
+        /* Efecto de progreso sutil */
+        .quiz-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f8d7e3, #d48bb1);
+            border-radius: 2px;
+            animation: progreso 10s linear infinite;
+        }
+
+        @keyframes progreso {
+            0% {
+                width: 0%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        /* Títulos en negro */
+        .quiz-container h2,
+        .quiz-container h3,
+        .quiz-container h4 {
+            color: #000000 !important;
+        }
+
+        .pregunta {
+            font-size: 1.4em;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid #d48bb1;
+            background-color: #e6a8c5;
+            color: #000000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .quiz-container {
+                padding: 1.5rem;
+                margin: 0 1rem;
+            }
+            
+            .pregunta {
+                font-size: 1.2em;
+            }
+            
+            .opcion {
+                padding: 1rem 1.2rem;
+                font-size: 1em;
+            }
+        }
+
+        /* ==================================== */
+        /* ESTILOS PARA EL FOOTER */
+        /* ==================================== */
+        
+        footer {
+            background-color: #faf5f5;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 -4px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .redes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .redes a img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s;
+        }
+        
+        .redes a img:hover {
+            transform: scale(1.1);
+        }
+        
+        footer p {
+            color: #000000;
+            margin: 0;
+        }
     </style>
 </head>
 <body>
-   <!-- SOPA DE LETRAS MEJORADA - SELECCIÓN EN LÍNEA RECTA -->
-    <section id="sopa" class="actividad sopa-activa juego-no-iniciado">
+    <nav>
+        <div class="logo-container">
+            <img src="imagenes/Imagen de WhatsApp 2025.jpg" alt="Logo Voces libres" class="logo-img"> 
+            <h1 class="logo">Voces Libres</h1>
+        </div>
+        <ul class="nav-list">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="actividades.html">Actividades</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html">Contáctanos</a></li>
+        </ul>
+    </nav>
+
+    <!-- MENÚ INTERNO DE ACTIVIDADES -->
+    <section class="menu-interno">
+        <button onclick="mostrarActividad('sopa')" class="active">Sopa de Letras</button>
+        <button onclick="mostrarActividad('quiz')">Quiz</button>
+    </section>
+
+    <!-- SOPA DE LETRAS -->
+    <section id="sopa" class="actividad sopa-activa activa">
         <div class="sopa-header">
             <h2>🎮 Sopa de Letras - Igualdad de Género 🎯</h2>
             <div class="game-stats">
@@ -520,6 +898,12 @@
                     <li id="sororidad" data-word="SORORIDAD">👭 Sororidad</li>
                     <li id="equidad" data-word="EQUIDAD">⚖️ Equidad</li>
                     <li id="empoderamiento" data-word="EMPODERAMIENTO">💪 Empoderamiento</li>
+                    <li id="respeto" data-word="RESPETO">☺️ Respeto</li>
+                    <li id="responsabilidad" data-word="RESPONSABILIDAD">😉 Responsabilidad</li>
+                    <li id="oportunidades" data-word="OPORTUNIDADES">👩‍🎓 Oportunidades</li>
+                    <li id="inclusión" data-word="INCLUSIÓN">🫡 Inclusión</li>
+                    <li id="participación" data-word="PARTICIPACIÓN">👨‍🏫 Participación</li>
+                    <li id="progreso" data-word="PROGRESO">💸 Progreso</li>
                 </ul>
             </div>
 
@@ -551,7 +935,62 @@
         </div>
     </section>
 
+    <!-- QUIZ -->
+    <section id="quiz" class="actividad quiz-activo">
+        <h2 style="color: #000000;">Quiz sobre Igualdad de Género</h2>
+        
+        <div class="quiz-container">
+            <div id="pregunta-actual" class="contador-pregunta" style="color: #000000; background-color: #f8d7e3;">1 de 10</div>
+            <div id="pregunta" class="pregunta animacion-entrada" style="background-color: #e6a8c5; color: #000000;"></div>
+            <div id="opciones" class="opciones animacion-opciones"></div>
+            <button id="siguiente-btn" class="btn-siguiente animacion-boton" onclick="siguientePregunta()" style="background-color: #e6a8c5; color: #000000;">Siguiente</button>
+            <div id="resultado" class="resultado animacion-resultado" style="background-color: #e6a8c5; color: #000000;"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="redes">
+            <a href="https://whatsapp.com/channel/0029VbBk6fp1HspqADhPJh2y" target="_blank">
+                <img src="imagenes/whatsapp.png" alt="WhatsApp">
+            </a>
+            <a href="https://www.facebook.com/share/178E8FmNDa/" target="_blank">
+                <img src="imagenes/facebook.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/k_voces_libres_a?igsh=MWJ4Mm51ZWkwbzJ6Mw==" target="_blank">
+                <img src="imagenes/instagram.png" alt="Instagram">
+            </a>
+        </div>
+        <p>© 2025 K Voces Libres A - Todos los derechos reservados</p>
+    </footer>
+
     <script>
+        // ============================================
+        // FUNCIONALIDAD PARA MOSTRAR/OCULTAR ACTIVIDADES
+        // ============================================
+        
+        function mostrarActividad(actividad) {
+            // Ocultar todas las actividades
+            document.querySelectorAll('.actividad').forEach(act => {
+                act.classList.remove('activa');
+            });
+            
+            // Mostrar la actividad seleccionada
+            document.getElementById(actividad).classList.add('activa');
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.menu-interno button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Marcar el botón correspondiente como activo
+            event.target.classList.add('active');
+        }
+        
+        // ============================================
+        // CÓDIGO PARA LA SOPA DE LETRAS
+        // ============================================
+        
         class SopaDeLetras {
             constructor() {
                 this.palabras = ['IGUALDAD', 'GENERO', 'FEMINISMO', 'DERECHOS', 'SORORIDAD', 'EQUIDAD', 'EMPODERAMIENTO'];
@@ -857,43 +1296,256 @@
             }
         }
 
-        // Inicializar el juego cuando la página cargue
+        // ============================================
+        // CÓDIGO PARA EL QUIZ
+        // ============================================
+        
+        // Preguntas del quiz
+        const preguntasQuiz = [
+            {
+                pregunta: "¿Qué significa igualdad de género?",
+                opciones: [
+                    "Que hombres y mujeres tengan los mismos derechos y oportunidades",
+                    "Que hombres y mujeres sean idénticos",
+                    "Que las mujeres tengan más derechos que los hombres",
+                    "Que los hombres tengan más derechos que las mujeres"
+                ],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Cuál es la diferencia entre igualdad y equidad de género?",
+                opciones: [
+                    "La igualdad trata a todos igual, la equidad considera las diferencias",
+                    "Son conceptos idénticos",
+                    "La equidad es para hombres y la igualdad para mujeres",
+                    "La igualdad es más importante que la equidad"
+                ],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Qué es el feminismo?",
+                opciones: [
+                    "Un movimiento que busca la igualdad entre hombres y mujeres",
+                    "Un movimiento que busca la superioridad de las mujeres",
+                    "Un movimiento en contra de los hombres",
+                    "Un movimiento político exclusivo para mujeres"
+                ],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Qué es la sororidad?",
+                opciones: [
+                    "La solidaridad entre mujeres en un contexto de discriminación sexista",
+                    "Un tipo de organización empresarial",
+                    "Una práctica deportiva exclusiva para mujeres",
+                    "Un término que significa competencia entre mujeres"
+                ],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Qué es el empoderamiento femenino?",
+                opciones: [
+                    "Proceso por el cual las mujeres ganan confianza y control sobre sus vidas",
+                    "Cuando las mujeres tienen poder sobre los hombres",
+                    "Un programa de gobierno para mujeres",
+                    "Un tipo de terapia psicológica"
+                ],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Qué significa la interseccionalidad en el feminismo?",
+                opciones: [
+                    "Reconocer que las mujeres experimentan opresiones múltiples simultáneamente",
+                    "Un método matemático aplicado a estudios de género",
+                    "La interacción entre diferentes movimientos sociales",
+                    "Un tipo de organización comunitaria"
+                ],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Qué es el techo de cristal?",
+                opciones: [
+                    "Barreras invisibles que impiden el ascenso laboral de las mujeres",
+                    "Un tipo de arquitectura feminista",
+                    "Un programa de mentoría para mujeres",
+                    "Una metáfora sobre la fragilidad de los derechos femeninos"
+                ],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Qué es la brecha salarial de género?",
+                opciones: [
+                    "Diferencia en el salario promedio entre hombres y mujeres",
+                    "Un impuesto específico para mujeres",
+                    "Un programa de subsidios para empleadas",
+                    "La diferencia en horas trabajadas entre géneros"
+                ],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Qué son los estereotipos de género?",
+                opciones: [
+                    "Ideas preconcebidas sobre cómo deben comportarse hombres y mujeres",
+                    "Tipos de personalidad según el género",
+                    "Estudios científicos sobre diferencias de género",
+                    "Métodos para clasificar profesiones por género"
+                ],
+                respuestaCorrecta: 0
+            },
+            {
+                pregunta: "¿Por qué es importante la participación política de las mujeres?",
+                opciones: [
+                    "Para que las decisiones políticas representen a toda la sociedad",
+                    "Para que las mujeres tengan más poder que los hombres",
+                    "Porque las mujeres son mejores gobernantes",
+                    "Para cumplir con cuotas internacionales"
+                ],
+                respuestaCorrecta: 0
+            }
+        ];
+
+        let preguntaActual = 0;
+        let puntuacion = 0;
+        let respuestaSeleccionada = null;
+
+        function cargarPregunta() {
+            const pregunta = preguntasQuiz[preguntaActual];
+            document.getElementById('pregunta-actual').textContent = `${preguntaActual + 1} de ${preguntasQuiz.length}`;
+            document.getElementById('pregunta').textContent = pregunta.pregunta;
+            
+            const opcionesContainer = document.getElementById('opciones');
+            opcionesContainer.innerHTML = '';
+            
+            pregunta.opciones.forEach((opcion, index) => {
+                const botonOpcion = document.createElement('div');
+                botonOpcion.className = 'opcion';
+                botonOpcion.textContent = opcion;
+                botonOpcion.onclick = () => seleccionarOpcion(index, botonOpcion);
+                opcionesContainer.appendChild(botonOpcion);
+            });
+            
+            document.getElementById('siguiente-btn').style.display = 'none';
+            document.getElementById('resultado').textContent = '';
+            
+            animarCambioPregunta();
+        }
+
+        function seleccionarOpcion(indice, elemento) {
+            if (respuestaSeleccionada !== null) return;
+            
+            respuestaSeleccionada = indice;
+            animarSeleccionOpcion(elemento);
+            
+            const pregunta = preguntasQuiz[preguntaActual];
+            const todasOpciones = document.querySelectorAll('.opcion');
+            
+            if (indice === pregunta.respuestaCorrecta) {
+                animarRespuestaCorrecta(elemento);
+                puntuacion++;
+            } else {
+                animarRespuestaIncorrecta(elemento);
+                animarRespuestaCorrecta(todasOpciones[pregunta.respuestaCorrecta]);
+            }
+            
+            document.getElementById('siguiente-btn').style.display = 'block';
+        }
+
+        function siguientePregunta() {
+            preguntaActual++;
+            
+            if (preguntaActual < preguntasQuiz.length) {
+                respuestaSeleccionada = null;
+                cargarPregunta();
+            } else {
+                mostrarResultadoFinal();
+            }
+        }
+
+        function mostrarResultadoFinal() {
+            const porcentaje = Math.round((puntuacion / preguntasQuiz.length) * 100);
+            let mensaje = '';
+            
+            if (porcentaje >= 80) {
+                mensaje = `¡Excelente! Obtuviste ${puntuacion}/${preguntasQuiz.length} (${porcentaje}%). Eres un experto en igualdad de género.`;
+            } else if (porcentaje >= 60) {
+                mensaje = `¡Buen trabajo! Obtuviste ${puntuacion}/${preguntasQuiz.length} (${porcentaje}%). Tienes buen conocimiento sobre igualdad de género.`;
+            } else {
+                mensaje = `Obtuviste ${puntuacion}/${preguntasQuiz.length} (${porcentaje}%). Sigue aprendiendo sobre igualdad de género.`;
+            }
+            
+            document.getElementById('pregunta-actual').style.display = 'none';
+            document.getElementById('pregunta').textContent = '¡Quiz Completado!';
+            document.getElementById('opciones').innerHTML = '';
+            document.getElementById('siguiente-btn').style.display = 'none';
+            document.getElementById('resultado').textContent = mensaje;
+            
+            animarResultadoFinal();
+        }
+
+        // Funciones de animación para el quiz
+        function animarCambioPregunta() {
+            const pregunta = document.getElementById('pregunta');
+            const opciones = document.getElementById('opciones');
+            const boton = document.getElementById('siguiente-btn');
+            const resultado = document.getElementById('resultado');
+            
+            // Resetear animaciones
+            pregunta.style.animation = 'none';
+            opciones.style.animation = 'none';
+            boton.style.animation = 'none';
+            resultado.style.animation = 'none';
+            
+            // Forzar reflow
+            void pregunta.offsetWidth;
+            void opciones.offsetWidth;
+            void boton.offsetWidth;
+            void resultado.offsetWidth;
+            
+            // Reactivar animaciones
+            pregunta.style.animation = 'entradaSuave 0.8s ease-out';
+            opciones.style.animation = 'despliegueOpciones 0.6s ease-out 0.3s both';
+            boton.style.animation = 'apareceBoton 0.5s ease-out 0.5s both';
+        }
+
+        function animarSeleccionOpcion(elemento) {
+            elemento.classList.add('seleccionada');
+            setTimeout(() => {
+                elemento.classList.remove('seleccionada');
+            }, 400);
+        }
+
+        function animarRespuestaCorrecta(elemento) {
+            elemento.classList.add('correcta');
+            setTimeout(() => {
+                elemento.classList.remove('correcta');
+            }, 600);
+        }
+
+        function animarRespuestaIncorrecta(elemento) {
+            elemento.classList.add('incorrecta');
+            setTimeout(() => {
+                elemento.classList.remove('incorrecta');
+            }, 600);
+        }
+
+        function animarResultadoFinal() {
+            const resultado = document.getElementById('resultado');
+            resultado.style.animation = 'none';
+            void resultado.offsetWidth;
+            resultado.style.animation = 'resultadoEntrada 0.8s ease-out';
+        }
+
+        // ============================================
+        // INICIALIZACIÓN CUANDO LA PÁGINA CARGA
+        // ============================================
+        
         document.addEventListener('DOMContentLoaded', () => {
+            // Inicializar la sopa de letras
             new SopaDeLetras();
+            
+            // Cargar la primera pregunta del quiz
+            cargarPregunta();
         });
     </script>
-</body>
-</html>
-
-  <!-- QUIZ -->
-  <section id="quiz" class="actividad sopa-oculta">
-    <h2>Quiz sobre Igualdad de Género</h2>
-    
-    <div class="quiz-container">
-      <div id="pregunta-actual">1 de 10</div>
-      <div id="pregunta" class="pregunta"></div>
-      <div id="opciones" class="opciones"></div>
-      <button id="siguiente-btn" class="btn-siguiente" onclick="siguientePregunta()">Siguiente</button>
-      <div id="resultado" class="resultado"></div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="redes">
-      <a href="https://whatsapp.com/channel/0029VbBk6fp1HspqADhPJh2y" target="_blank">
-        <img src="imagenes/whatsapp.png" alt="WhatsApp">
-      </a>
-      <a href="https://www.facebook.com/share/178E8FmNDa/" target="_blank">
-        <img src="imagenes/facebook.png" alt="Facebook">
-      </a>
-      <a href="https://www.instagram.com/k_voces_libres_a?igsh=MWJ4Mm51ZWkwbzJ6Mw==" target="_blank">
-        <img src="imagenes/instagram.png" alt="Instagram">
-      </a>
-    </div>
-    <p>© 2025 K Voces Libres A - Todos los derechos reservados</p>
-  </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
