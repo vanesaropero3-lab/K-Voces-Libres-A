@@ -7,17 +7,31 @@
     <link rel="stylesheet" href="style.css">
     <style>
         /* ==================================== */
+        /* VARIABLES CSS: PALETA DE COLORES PERSONALIZADA */
+        /* ==================================== */
+        :root {
+            --color-crema-pastel: #F8E7D1; /* Color superior: muy claro, beige/crema */
+            --color-durazno-suave: #F3C4A5; /* Segundo color: durazno claro/salmón */
+            --color-rosa-medio: #E89FA9;   /* Tercer color: rosa medio/coral */
+            --color-malva-oscuro: #9A5A7B;  /* Cuarto color: malva oscuro/ciruela */
+            --color-texto-principal: #000000;
+            --color-texto-secundario: #2D3748;
+            --color-blanco-puro: #FFFFFF;
+        }
+
+        /* ==================================== */
         /* ESTILOS GLOBALES (Gris Claro Pastel con Imagen) */
         /* ==================================== */
         body {
             /* Fondo gris claro pastel suave */
-            background-color: #EAEAEA; 
+            /* Se usa el color malva-oscuro para mantener el contraste original, pero puedes cambiar a var(--color-crema-pastel) para usar el nuevo color de fondo claro */
+            background-color: #B95E82; 
             /* Imagen educativa de fondo (cambia la URL/ruta a tu imagen) */
             background-image: url('imagenes/fondo-educativo.jpg'); 
-            background-size: cover; /* Ajusta el tamaño de la imagen */
+            background-size: cover; 
             background-repeat: no-repeat;
-            background-attachment: fixed; /* Mantiene la imagen fija al hacer scroll */
-            background-blend-mode: soft-light; /* Mezcla el color gris con la imagen */
+            background-attachment: fixed; 
+            background-blend-mode: soft-light; 
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
@@ -27,11 +41,11 @@
         /* ESTILOS DE NAVBAR (Fondo Negro, Logo Grande, Texto Grande) */
         /* ==================================== */
         nav {
-            background-color: #faf5f5; /* Fondo Negro */
+            background-color: var(--color-crema-pastel); /* Fondo crema claro de la paleta */
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 10px; /* Un poco de espacio en los lados */
+            padding: 10px 10px; 
             box-shadow: 0 4px 4px rgba(0, 0, 0, 0.2);
         }
 
@@ -41,16 +55,16 @@
         }
 
         .logo-img {
-            width: 70px; /* Logo un poco más grande (puedes ajustar) */
+            width: 70px; 
             height: 70px;
-            border-radius: 50%; /* Si quieres que el logo sea redondo */
+            border-radius: 50%; 
             margin-right: 15px;
             object-fit: cover;
         }
 
         .logo {
-            color: #000000; /* Título en blanco para contraste */
-            font-size: 2.3em; /* Título grande */
+            color: var(--color-texto-principal); /* Título en negro para contraste */
+            font-size: 2.3em; 
             margin: 0;
             font-weight: bold;
         }
@@ -63,19 +77,19 @@
         }
 
         .nav-list li {
-            margin-left: 25px; /* Más separación entre enlaces */
+            margin-left: 25px; 
         }
 
         .nav-list a {
             text-decoration: none;
-            color: #000000; /* Texto en blanco para contraste */
-            font-size: 1.3em; /* Texto de navegación un poco más grande */
+            color: var(--color-texto-principal); /* Texto en negro para contraste */
+            font-size: 1.3em; 
             font-weight: 500;
             transition: color 0.3s;
         }
 
         .nav-list a:hover {
-            color: #f78fb3; /* Color de ejemplo para hover (rosado) */
+            color: var(--color-rosa-medio); /* Color de hover de la paleta */
         }
         
         /* ==================================== */
@@ -86,7 +100,7 @@
         .conceptos-tematicos {
             padding: 2rem;
             max-width: 1200px;
-            margin: 40px auto; /* Agrega más margen superior e inferior */
+            margin: 40px auto; 
             background-color: rgba(250, 200, 200, 0.9); /* Fondo blanco semi-transparente para contenido */
             border-radius: 10px;
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
@@ -96,7 +110,7 @@
             text-align: center;
             margin-bottom: 2rem;
             color: #2d3436;
-            border-bottom: 2px solid #f9afc9;
+            border-bottom: 2px solid var(--color-rosa-medio); /* Usando color de la paleta */
             padding-bottom: 0.5rem;
         }
         
@@ -124,11 +138,11 @@
         .concepto-tema.verde { background: #55efc4;  }
         .concepto-tema.titulo h3 { color: #2d3436; border-bottom: 1px solid rgba(45, 52, 54, 0.3); }
         
-        .concepto-tema.rosado { background: #f78fb3; color: #ffffff; } /* Texto blanco para mejor contraste */
+        .concepto-tema.rosado { background: var(--color-rosa-medio); color: var(--color-blanco-puro); } /* Usando color de la paleta */
 
-        .concepto-tema.azul { background: #74b9ff; color: #ffffff; } /* Texto blanco para mejor contraste */
+        .concepto-tema.azul { background: var(--color-durazno-suave); color: var(--color-texto-principal); } /* Usando color de la paleta */
 
-        .concepto-tema.morado { background: #a29bfe;  }
+        .concepto-tema.morado { background: var(--color-malva-oscuro); color: var(--color-blanco-puro); } /* Usando color de la paleta */
 
         /* Estilos para las nuevas secciones */
         .modelos-grid {
@@ -152,9 +166,9 @@
         }
         
         .modelo-card h4 {
-            color: #f78fb3;
+            color: var(--color-rosa-medio); /* Usando color de la paleta */
             margin-top: 0;
-            border-bottom: 2px solid #f78fb3;
+            border-bottom: 2px solid var(--color-rosa-medio); /* Usando color de la paleta */
             padding-bottom: 0.5rem;
         }
         
@@ -231,10 +245,10 @@
     </style>
 </head>
 <body>
- <nav>
+    <nav>
         <div class="logo-container">
-             <img src="imagenes/Imagen de WhatsApp 2025.jpg" alt="Logo Voces libres" class="logo-img"> 
-            <h1 class="logo">Voces Libres</h1>
+               <img src="imagenes/Imagen de WhatsApp 2025.jpg" alt="Logo Voces libres" class="logo-img"> 
+             <h1 class="logo">Voces Libres</h1>
         </div>
         <ul class="nav-list">
             <li><a href="index.html">Inicio</a></li>
@@ -246,7 +260,6 @@
 </body>
 </html>
 
- <!-- SECIÓN PRINCIPAL -->
 <section class="introduccion">
     <p style="font-size: 20px; line-height: 1.7; text-align: center;">
         Voces Libres es una página en la que todos las personas, desde niños hasta adultos, deben saber que la igualdad de género hace referencia a que todos tienen los mismos derechos sin importar su género, nacionalidad, raza, estrato social, entre otros.
@@ -254,24 +267,24 @@
     </p>
 </section>
 
-<!-- SECCIÓN DE CONCEPTOS BÁSICOS CON CUADROS INDIVIDUALES -->
 <style>
 /* Estilos para la nueva cuadrícula de conceptos */
 .conceptos-tematicos {
     padding: 2rem;
     max-width: 1200px;
     margin: 40px auto;
-    background-color: rgba(251, 209, 209, 0.9);
+    /* Usando el color crema pastel con menor transparencia */
+    background-color: var(--color-crema-pastel); 
     border-radius: 10px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-    color: #000000; /* Todo el texto en negro */
+    color: var(--color-texto-principal); 
 }
 
 .conceptos-tematicos h2 {
     text-align: center;
     margin-bottom: 2rem;
-    color: #000000; /* Título negro */
-    border-bottom: 2px solid #f9afc9;
+    color: var(--color-texto-principal); 
+    border-bottom: 2px solid var(--color-rosa-medio); /* Usando color de la paleta */
     padding-bottom: 0.5rem;
 }
 
@@ -287,7 +300,7 @@
     border-radius: 8px;
     transition: transform 0.3s, box-shadow 0.3s;
     text-align: center;
-    color: #000000; /* Texto negro */
+    color: var(--color-texto-principal); 
 }
 
 .concepto-tema:hover {
@@ -298,33 +311,34 @@
 .concepto-tema h3 {
     margin-top: 0;
     padding-bottom: 0.5rem;
-    color: #000000; /* Títulos negros */
+    color: var(--color-texto-principal); 
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-/* Colores Pastel */
+/* Colores Pastel (Usando las variables de la paleta) */
 .concepto-tema.verde { 
-    background: #BFFCCF; 
-    border: 1px solid #94d9a6;
+    background: var(--color-durazno-suave);  
+    border: 1px solid var(--color-durazno-suave);
 }
 .concepto-tema.morado { 
-    background: #D8BFFF; 
-    border: 1px solid #a894d9;
+    background: var(--color-rosa-medio); 
+    border: 1px solid var(--color-rosa-medio);
 }
 .concepto-tema.rosado { 
-    background: #FFD3B5; 
-    border: 1px solid #d9b494;
+    background: var(--color-malva-oscuro); 
+    border: 1px solid var(--color-malva-oscuro);
+    color: var(--color-blanco-puro); /* Texto blanco para mejor contraste */
 }
 .concepto-tema.azul { 
-    background: #B5FFFF; 
-    border: 1px solid #94d9d9;
+    background: var(--color-crema-pastel); 
+    border: 1px solid var(--color-crema-pastel);
 }
 
 /* Texto de párrafo */
 .concepto-tema p {
     font-size: 20px !important;
     line-height: 1.7;
-    color: #000000;
+    color: var(--color-texto-principal);
 }
 </style>
 
@@ -365,879 +379,677 @@
 </section>
 
 
-   <main>
+    <main>
     <section class="contenido">
-      <h2>¿Por qué hablar de igualdad?</h2>
-      <div class="bloques">
-        <div class="bloque rosado" style="text-align: center;">
-           <p style="font-size: 20px; line-height: 1.7;">
-          América Latina y el Caribe es la región del planeta con más desigualdad, discriminación y violencia de género. Esto afecta directamente a millones de niñas, niños y adolescentes.
-        </p>
-         <p style="font-size: 20px; line-height: 1.7;">
-          La igualdad de género no solo es un derecho humano fundamental, sino la base para construir sociedades justas, inclusivas y sostenibles.
-        </p>
-        <img src="imagenes/ilustracion-concepto.jpg" alt="igualdad" width="300" height="200">
+        <h2>¿Por qué hablar de igualdad?</h2>
+        <div class="bloques">
+            <div class="bloque rosado" style="text-align: center; background-color: var(--color-rosa-medio); color: var(--color-texto-principal);">
+                <p style="font-size: 20px; line-height: 1.7;">
+            América Latina y el Caribe es la región del planeta con más desigualdad, discriminación y violencia de género. Esto afecta directamente a millones de niñas, niños y adolescentes.
+                </p>
+                <p style="font-size: 20px; line-height: 1.7;">
+                La igualdad de género no solo es un derecho humano fundamental, sino la base para construir sociedades justas, inclusivas y sostenibles.
+                </p>
+                <img src="imagenes/ilustracion-concepto.jpg" alt="igualdad" width="300" height="200">
+            </div>
+            <div class="bloque video" style="text-align: center;">
+                <video controls width="100%" style="max-width: 600px;">
+                    <source src="imagenes/Igualdad de género presentado por Puros Cuentos Saludables - Puros Cuentos Saludables (720p, h264).mp4" type="video/mp4">
+                    Tu navegador no soporta el video.
+                </video>
+                <h3>¡Participa!</h3>
+                <p>Descubre nuestras actividades interactivas sobre igualdad de género</p>
+                <a href="actividades.html" class="btn">Ver Actividades</a>
+            </div>
         </div>
-        <div class="bloque video" style="text-align: center;">
-          <video controls width="100%" style="max-width: 600px;">
-            <source src="imagenes/Igualdad de género presentado por Puros Cuentos Saludables - Puros Cuentos Saludables (720p, h264).mp4" type="video/mp4">
-            Tu navegador no soporta el video.
-          </video>
-          <h3>¡Participa!</h3>
-          <p>Descubre nuestras actividades interactivas sobre igualdad de género</p>
-          <a href="actividades.html" class="btn">Ver Actividades</a>
-        </div>
-      </div>
     </section>
 
 
-    <!-- SECCIÓN DE CONCEPTOS PARA LA SOPA DE LETRAS -->
     <section class="conceptos">
-      <h2>Conceptos Claves sobre la Igualdad</h2>
-      <div class="bloque morado" style="text-align: center;">
-         <p style="font-size: 20px; line-height: 1.7;">
-        <h3>Palabras claves que deberías de tener en cuenta:</h3>
-        </p>
-        <div class="conceptos-grid">
-          <div class="concepto-item" style="text-align: center;">
-            <h4>Igualdad 💏</h4>
-             <p style="font-size: 20px; line-height: 1.7;">
-            Principio que reconoce a todas las personas como iguales en derechos y dignidad.
-          </p>
-          </div>
-          <div class="concepto-item" style="text-align: center;">
-            <h4>Género 🌈</h4>
-             <p style="font-size: 20px; line-height: 1.7;">
-            Construcción social y cultural que define roles, comportamientos y expectativas para hombres y mujeres.
-          </p>
-          </div>
-          <div class="concepto-item" style="text-align: center;">
-            <h4>Feminismo 👯‍♀️</h4>
-             <p style="font-size: 20px; line-height: 1.7;">
-            Movimiento que busca la igualdad de derechos entre hombres y mujeres.
-          </p>
-          </div>
-          <div class="concepto-item" style="text-align: center;">
-            <h4>Derechos 🧑‍⚖️</h4>
-             <p style="font-size: 20px; line-height: 1.7;">
-           Privilegios y libertades fundamentales que corresponden a todas las personas por igual.
-          </p>
-          </div>
-          <div class="concepto-item" style="text-align: center;">
-            <h4>Sororidad ♀️</h4>
-             <p style="font-size: 20px; line-height: 1.7;">
-           Solidaridad entre mujeres en contextos de discriminación sexual.
-          </p>
-          </div>
-          <div class="concepto-item" style="text-align: center;">
-            <h4>Equidad 👩‍⚕️👨‍⚕️</h4>
-             <p style="font-size: 20px; line-height: 1.7;">
-            Justicia en el tratamiento que considera las diferencias para lograr igualdad real.
-          </p>
-          </div>
+        <h2>Conceptos Claves sobre la Igualdad</h2>
+        <div class="bloque morado" style="text-align: center; background-color: var(--color-malva-oscuro); color: var(--color-blanco-puro);">
+                <p style="font-size: 20px; line-height: 1.7;">
+                <h3>Palabras claves que deberías de tener en cuenta:</h3>
+                </p>
+            <div class="conceptos-grid">
+                <div class="concepto-item" style="text-align: center; background-color: var(--color-durazno-suave);">
+                    <h4>Igualdad 💏</h4>
+                    <p style="font-size: 20px; line-height: 1.7;">
+                    Principio que reconoce a todas las personas como iguales en derechos y dignidad.
+                </p>
+                </div>
+                <div class="concepto-item" style="text-align: center; background-color: var(--color-durazno-suave);">
+                    <h4>Género 🌈</h4>
+                    <p style="font-size: 20px; line-height: 1.7;">
+                    Construcción social y cultural que define roles, comportamientos y expectativas para hombres y mujeres.
+                </p>
+                </div>
+                <div class="concepto-item" style="text-align: center; background-color: var(--color-durazno-suave);">
+                    <h4>Feminismo 👯‍♀️</h4>
+                    <p style="font-size: 20px; line-height: 1.7;">
+                    Movimiento que busca la igualdad de derechos entre hombres y mujeres.
+                </p>
+                </div>
+                <div class="concepto-item" style="text-align: center; background-color: var(--color-durazno-suave);">
+                    <h4>Derechos 🧑‍⚖️</h4>
+                    <p style="font-size: 20px; line-height: 1.7;">
+                   Privilegios y libertades fundamentales que corresponden a todas las personas por igual.
+                </p>
+                </div>
+                <div class="concepto-item" style="text-align: center; background-color: var(--color-durazno-suave);">
+                    <h4>Sororidad ♀️</h4>
+                    <p style="font-size: 20px; line-height: 1.7;">
+                   Solidaridad entre mujeres en contextos de discriminación sexual.
+                </p>
+                </div>
+                <div class="concepto-item" style="text-align: center; background-color: var(--color-durazno-suave);">
+                    <h4>Equidad 👩‍⚕️👨‍⚕️</h4>
+                    <p style="font-size: 20px; line-height: 1.7;">
+                   Justicia en el tratamiento que considera las diferencias para lograr igualdad real.
+                </p>
+                </div>
+            </div>
+            <a href="actividades.html#sopa" class="btn">Jugar Sopa de Letras</a>
         </div>
-        <a href="actividades.html#sopa" class="btn">Jugar Sopa de Letras</a>
-      </div>
     </section>
 
-   <!-- NUEVA SECCIÓN: CÓMO ACTUAR Y A QUIÉN ACUDIR -->
 <style>
 .contenido {
-  padding: 2rem;
-  max-width: 1200px;
-  margin: 40px auto;
-  background-color: rgba(251, 209, 209, 0.9);
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 40px auto;
+    background-color: var(--color-crema-pastel); /* tono crema pastel superior */
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
 }
 
+/* Título */
 .contenido h2 {
-  text-align: center;
-  margin-bottom: 2rem;
-  color: #000000; /* Título en negro */
-  border-bottom: 2px solid #f9afc9;
-  padding-bottom: 0.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--color-texto-principal);
+    border-bottom: 2px solid var(--color-durazno-suave); /* línea durazno suave */
+    padding-bottom: 0.5rem;
 }
 
 /* Contenedor de cuadrícula */
 .bloques {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
 }
 
 /* Cada bloque */
 .bloque {
-  padding: 1.5rem;
-  border-radius: 8px;
-  text-align: center;
-  color: #000000; /* Texto negro */
-  transition: transform 0.3s, box-shadow 0.3s;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--color-texto-principal);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .bloque:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .bloque h3 {
-  margin-top: 0;
-  padding-bottom: 0.5rem;
-  color: #000000;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    color: var(--color-texto-principal);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .bloque p, .bloque ul, .bloque ol {
-  font-size: 18px;
-  line-height: 1.7;
-  text-align: left;
-  color: #000000;
+    font-size: 18px;
+    line-height: 1.7;
+    text-align: left;
+    color: var(--color-texto-principal);
 }
 
-/* Colores pastel */
-.bloque.azul {
-  background-color: #d6ffff;
-  border: 1px solid #94d9d9;
+/* Paleta pastel inspirada en la imagen */
+.bloque.amarillo {
+    background-color: var(--color-crema-pastel); /* crema pastel */
+    border: 1px solid var(--color-crema-pastel);
 }
-.bloque.verde {
-  background-color: #dcffe5;
-  border: 1px solid #94d9a6;
+.bloque.durazno {
+    background-color: var(--color-durazno-suave); /* durazno pastel */
+    border: 1px solid var(--color-durazno-suave);
+}
+.bloque.rosado {
+    background-color: var(--color-rosa-medio); /* rosa pastel */
+    border: 1px solid var(--color-rosa-medio);
+}
+.bloque.malva {
+    background-color: var(--color-malva-oscuro); /* rosado malva */
+    border: 1px solid var(--color-malva-oscuro);
+    color: var(--color-blanco-puro);
 }
 
 .bloque ul, .bloque ol {
-  padding-left: 20px;
+    padding-left: 20px;
 }
 </style>
 
 <section class="contenido">
-  <h2>Cómo actuar y a quién acudir en caso de un problema</h2>
-  
-  <div class="bloques">
-    <!-- Bloque 1 -->
-    <div class="bloque azul">
-      <h3>¿Qué hacer en casos de discriminación o violencia de género?</h3>
-      <p>
-        Si experimentas o presencias situaciones de discriminación o violencia de género, recuerda que no estás solo/a y que existen recursos para ayudarte:
-      </p>
-      
-      <h3>¿A dónde puedes acudir?</h3>
-      <ul>
-        <li><strong>Autoridades escolares:</strong> Director/a, orientador/a, tutor/a o profesor/a de confianza</li>
-        <li><strong>Líneas de ayuda:</strong> Línea telefónica 155 contra la violencia de género</li>
-        <li><strong>Centros de salud:</strong> Médicos, psicólogos o trabajadores sociales</li>
-        <li><strong>Organizaciones especializadas:</strong> Asociaciones y colectivos por la igualdad</li>
-        <li><strong>Fuerzas de seguridad:</strong> La policía puede intervenir y proteger en casos graves</li>
-      </ul>
-    </div>
+    <h2>Cómo actuar y a quién acudir en caso de un problema</h2>
+    
+    <div class="bloques">
+        <div class="bloque durazno">
+            <h3>¿Qué hacer en casos de discriminación o violencia de género?</h3>
+            <p>
+                Si experimentas o presencias situaciones de discriminación o violencia de género, recuerda que no estás solo/a y que existen recursos para ayudarte:
+            </p>
+            
+            <h3>¿A dónde puedes acudir?</h3>
+            <ul>
+                <li><strong>Autoridades escolares:</strong> Director/a, orientador/a, tutor/a o profesor/a de confianza</li>
+                <li><strong>Líneas de ayuda:</strong> Línea telefónica 155 contra la violencia de género</li>
+                <li><strong>Centros de salud:</strong> Médicos, psicólogos o trabajadores sociales</li>
+                <li><strong>Organizaciones especializadas:</strong> Asociaciones y colectivos por la igualdad</li>
+                <li><strong>Fuerzas de seguridad:</strong> La policía puede intervenir y proteger en casos graves</li>
+            </ul>
+        </div>
 
-    <!-- Bloque 2 -->
-    <div class="bloque verde">
-      <h3>Pasos para actuar ante una situación de desigualdad</h3>
-      <ol>
-        <li>Reconoce la situación como injusta</li>
-        <li>Busca apoyo en personas de confianza</li>
-        <li>Documenta lo ocurrido</li>
-        <li>Informa a las autoridades</li>
-        <li>Participa en acciones colectivas</li>
-        <li>Cuida tu salud emocional</li>
-      </ol>
-      <p>
-        Denunciar no solo te ayuda a ti, sino que contribuye a crear entornos más seguros para todas las personas.
-      </p>
-      <img src="imagenes/imagen 4.png" alt="familia" width="300" height="200">
+        <div class="bloque rosado">
+            <h3>Pasos para actuar ante una situación de desigualdad</h3>
+            <ol>
+                <li>Reconoce la situación como injusta</li>
+                <li>Busca apoyo en personas de confianza</li>
+                <li>Documenta lo ocurrido</li>
+                <li>Informa a las autoridades</li>
+                <li>Participa en acciones colectivas</li>
+                <li>Cuida tu salud emocional</li>
+            </ol>
+            <p>
+                Denunciar no solo te ayuda a ti, sino que contribuye a crear entornos más seguros para todas las personas.
+            </p>
+            <img src="imagenes/imagen 4.png" alt="familia" width="300" height="200">
+        </div>
     </div>
-  </div>
 </section>
 
- <!-- NUEVA SECCIÓN: RESPETO EN REDES SOCIALES Y ENTORNO ESCOLAR -->
+
 <style>
 .contenido {
-  padding: 2rem;
-  max-width: 1200px;
-  margin: 40px auto;
-  background-color: rgba(255, 240, 245, 0.9); /* fondo principal más claro */
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 40px auto;
+    background-color: var(--color-crema-pastel); /* fondo principal más claro */
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
 }
 
 .contenido h2 {
-  text-align: center;
-  margin-bottom: 2rem;
-  color: #000000;
-  border-bottom: 2px solid #f2a7c9; /* borde rosa más fuerte */
-  padding-bottom: 0.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--color-texto-principal);
+    border-bottom: 2px solid var(--color-malva-oscuro); /* borde malva más fuerte */
+    padding-bottom: 0.5rem;
 }
 
 /* bloque morado principal */
 .bloque.morado {
-  padding: 1.5rem;
-  border-radius: 8px;
-  background-color: #cfa9ff; /* morado pastel más vivo */
-  border: 1px solid #e794f9;
-  color: #000000;
-  text-align: center;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: var(--color-malva-oscuro); /* malva oscuro pastel */
+    border: 1px solid var(--color-malva-oscuro);
+    color: var(--color-blanco-puro);
+    text-align: center;
 }
 
 .bloque.morado h3 {
-  margin-top: 0;
-  padding-bottom: 0.5rem;
-  color: #000000;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    color: var(--color-blanco-puro);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5); /* línea blanca suave */
 }
 
 /* contenedor de consejos */
 .respeto-consejos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
 }
 
 /* cada tarjeta de consejo */
 .consejo-item {
-  background-color: #ffffff; /* fondo blanco para destacar */
-  border-radius: 8px;
-  padding: 1rem;
-  text-align: left;
-  border-left: 8px solid; /* barra de color distinta para cada sección */
+    background-color: var(--color-blanco-puro); /* fondo blanco para destacar */
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: left;
+    border-left: 8px solid; /* barra de color distinta para cada sección */
 }
 
 /* Colores para cada tipo */
 .consejo-item:nth-child(1) {
-  border-left-color: #8ce2fc; /* azul brillante para redes */
+    border-left-color: var(--color-rosa-medio); /* rosa medio para redes */
 }
 .consejo-item:nth-child(2) {
-  border-left-color: #78f9c1; /* verde brillante para escuela */
+    border-left-color: var(--color-durazno-suave); /* durazno suave para escuela */
 }
 .consejo-item:nth-child(3) {
-  border-left-color: #fe9c78; /* coral para comunidad */
+    border-left-color: var(--color-crema-pastel); /* crema pastel para comunidad */
 }
 
 .consejo-item h4 {
-  margin-top: 0;
-  color: #000000;
+    margin-top: 0;
+    color: var(--color-texto-principal);
 }
 
 .consejo-item ul {
-  padding-left: 20px;
-  font-size: 18px;
-  line-height: 1.6;
-  color: #000000;
+    padding-left: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-texto-principal);
 }
 </style>
 
 <section class="contenido">
-  <h2>Respeto en redes sociales y entorno escolar</h2>
-  <div class="bloque morado">
-    <h3>Promoviendo espacios seguros e inclusivos</h3>
-    <p style="font-size: 20px; line-height: 1.7;">
-      El respeto y la igualdad deben practicarse en todos los ámbitos, tanto físicos como digitales. Aquí te damos algunas recomendaciones:
-    </p>
-      
-    <div class="respeto-consejos">
-      <div class="consejo-item">
-        <h4>💻 En redes sociales</h4>
-        <ul>
-          <li>Piensa antes de publicar o comentar</li>
-          <li>No difundas contenido sexista o discriminatorio</li>
-          <li>Respeta la privacidad e imagen de los demás</li>
-          <li>Denuncia el acoso y la violencia digital</li>
-          <li>Promueve contenidos que fomenten la igualdad</li>
-        </ul>
-      </div>
-      
-      <div class="consejo-item">
-        <h4>🏫 En el entorno escolar</h4>
-        <ul>
-          <li>Respeta a todos tus compañeros por igual</li>
-          <li>Intervén si presencias situaciones de acoso</li>
-          <li>Evita lenguaje sexista y estereotipos dañinos</li>
-          <li>Participa en actividades que promuevan la igualdad</li>
-          <li>Apoya a quienes puedan sentirse excluidos</li>
-        </ul>
-      </div>
-      
-      <div class="consejo-item">
-        <h4>🤝 En la comunidad</h4>
-        <ul>
-          <li>Cuestiona los roles de género tradicionales</li>
-          <li>Promueve la participación equitativa</li>
-          <li>Rechaza cualquier forma de discriminación</li>
-          <li>Educa a otros sobre la importancia del respeto</li>
-          <li>Celebra la diversidad como un valor positivo</li>
-        </ul>
-      </div>
+    <h2>Respeto en redes sociales y entorno escolar</h2>
+    <div class="bloque morado">
+        <h3>Promoviendo espacios seguros e inclusivos</h3>
+        <p style="font-size: 20px; line-height: 1.7;">
+            El respeto y la igualdad deben practicarse en todos los ámbitos, tanto físicos como digitales. Aquí te damos algunas recomendaciones:
+        </p>
+        
+        <div class="respeto-consejos">
+            <div class="consejo-item">
+                <h4>💻 En redes sociales</h4>
+                <ul>
+                    <li>Piensa antes de publicar o comentar</li>
+                    <li>No difundas contenido sexista o discriminatorio</li>
+                    <li>Respeta la privacidad e imagen de los demás</li>
+                    <li>Denuncia el acoso y la violencia digital</li>
+                    <li>Promueve contenidos que fomenten la igualdad</li>
+                </ul>
+            </div>
+            
+            <div class="consejo-item">
+                <h4>🏫 En el entorno escolar</h4>
+                <ul>
+                    <li>Respeta a todos tus compañeros por igual</li>
+                    <li>Intervén si presencias situaciones de acoso</li>
+                    <li>Evita lenguaje sexista y estereotipos dañinos</li>
+                    <li>Participa en actividades que promuevan la igualdad</li>
+                    <li>Apoya a quienes puedan sentirse excluidos</li>
+                </ul>
+            </div>
+            
+            <div class="consejo-item">
+                <h4>🤝 En la comunidad</h4>
+                <ul>
+                    <li>Cuestiona los roles de género tradicionales</li>
+                    <li>Promueve la participación equitativa</li>
+                    <li>Rechaza cualquier forma de discriminación</li>
+                    <li>Educa a otros sobre la importancia del respeto</li>
+                    <li>Celebra la diversidad como un valor positivo</li>
+                </ul>
+            </div>
+        </div>
+        <p style="font-size: 20px; line-height: 1.7;">
+            Crear entornos respetuosos es responsabilidad de todos. Pequeñas acciones diarias pueden generar grandes cambios.
+        </p>
     </div>
-    <p style="font-size: 20px; line-height: 1.7;">
-      Crear entornos respetuosos es responsabilidad de todos. Pequeñas acciones diarias pueden generar grandes cambios.
-    </p>
-  </div>
 </section>
 
 
- <!-- NUEVA SECCIÓN: MODELOS POSITIVOS -->
 <section class="contenido">
-  <h2>Modelos positivos: Mujeres y hombres que inspiran</h2>
-  <div class="bloque rosado">
-    <h3>Historias de logros y superación</h3>
-    <p style="font-size: 20px; line-height: 1.7; color: #2D3748;">
-      Conocer personas que han roto estereotipos y superado barreras nos inspira a seguir avanzando hacia la igualdad. Estos son algunos ejemplos:
-    </p>
-    
-    <div class="modelos-grid">
-      <div class="modelo-card">
-        <h4>Eleanor Roosevelt👩‍🔬</h4>
-        <img src="imagenes/imagen 6.jpg" alt="Eleanor Roosevelt" class="modelo-img">
-        <p style="font-size: 20px; line-height: 1.3; color: #2D3748;">
-          Escritora y ex primera dama estadounidense, clave en la elaboración de la Declaración Universal de Derechos Humanos y defensora de la igualdad para las mujeres.
+    <h2>Modelos positivos: Mujeres y hombres que inspiran</h2>
+    <div class="bloque rosado">
+        <h3>Historias de logros y superación</h3>
+        <p style="font-size: 20px; line-height: 1.7; color: var(--color-texto-secundario);">
+            Conocer personas que han roto estereotipos y superado barreras nos inspira a seguir avanzando hacia la igualdad. Estos son algunos ejemplos:
         </p>
-      </div>
-      
-      <div class="modelo-card">
-        <h4>Hansa Mehta👩‍🌾</h4>
-        <img src="imagenes/imagene 8.jpeg" alt="Hansa Mehta" class="modelo-img">
-        <p style="font-size: 20px; line-height: 1.3; color: #2D3748;">
-          Activista y política india que promovió lenguaje inclusivo en documentos internacionales y presidió la All India Women's Conference para educación femenina.
-        </p>
-      </div>
-      
-      <div class="modelo-card">
-        <h4>Bodil Begtrup🧖‍♀️</h4>
-        <img src="imagenes/imagen 9.jpg" alt="Bodil Begtrup" class="modelo-img">
-        <p style="font-size: 20px; line-height: 1.3; color: #2D3748;">
-          Diplomática danesa que luchó por incluir derechos de minorías en la Declaración Universal de Derechos Humanos, especialmente en educación.
-        </p>
-      </div>
-      
-      <div class="modelo-card">
-        <h4>Justin Baldoni🧑‍⚖️</h4>
-        <img src="imagenes/imagen 10.jpg" alt="Justin Baldoni" class="modelo-img">
-        <p style="font-size: 20px; line-height: 1.3; color: #2D3748;">
-          Actor que usa su fama para desafiar estereotipos masculinos, promoviendo que los hombres expresen emociones en su TED Talk "Why I'm done trying to be 'man enough'".
-        </p>
-      </div>
-      
-      <div class="modelo-card">
-        <h4>HeForShe👦</h4>
-        <img src="imagenes/imagen 11.jpeg" alt="HeForShe" class="modelo-img">
-        <p style="font-size: 20px; line-height: 1.3; color: #2D3748;">
-          Campaña de la ONU que involucra a hombres como Barack Obama en la defensa de la igualdad de género, promoviendo alianzas entre géneros.
-        </p>
-      </div>
+        
+        <div class="modelos-grid">
+            <div class="modelo-card">
+                <h4>Eleanor Roosevelt👩‍🔬</h4>
+                <img src="imagenes/imagen 6.jpg" alt="Eleanor Roosevelt" class="modelo-img">
+                <p style="font-size: 20px; line-height: 1.3; color: var(--color-texto-secundario);">
+                    Escritora y ex primera dama estadounidense, clave en la elaboración de la Declaración Universal de Derechos Humanos y defensora de la igualdad para las mujeres.
+                </p>
+            </div>
+            
+            <div class="modelo-card">
+                <h4>Hansa Mehta👩‍🌾</h4>
+                <img src="imagenes/imagene 8.jpeg" alt="Hansa Mehta" class="modelo-img">
+                <p style="font-size: 20px; line-height: 1.3; color: var(--color-texto-secundario);">
+                    Activista y política india que promovió lenguaje inclusivo en documentos internacionales y presidió la All India Women's Conference para educación femenina.
+                </p>
+            </div>
+            
+            <div class="modelo-card">
+                <h4>Bodil Begtrup🧖‍♀️</h4>
+                <img src="imagenes/imagen 9.jpg" alt="Bodil Begtrup" class="modelo-img">
+                <p style="font-size: 20px; line-height: 1.3; color: var(--color-texto-secundario);">
+                    Diplomática danesa que luchó por incluir derechos de minorías en la Declaración Universal de Derechos Humanos, especialmente en educación.
+                </p>
+            </div>
+            
+            <div class="modelo-card">
+                <h4>Justin Baldoni🧑‍⚖️</h4>
+                <img src="imagenes/imagen 10.jpg" alt="Justin Baldoni" class="modelo-img">
+                <p style="font-size: 20px; line-height: 1.3; color: var(--color-texto-secundario);">
+                    Actor que usa su fama para desafiar estereotipos masculinos, promoviendo que los hombres expresen emociones en su TED Talk "Why I'm done trying to be 'man enough'".
+                </p>
+            </div>
+            
+            <div class="modelo-card">
+                <h4>HeForShe👦</h4>
+                <img src="imagenes/imagen 11.jpeg" alt="HeForShe" class="modelo-img">
+                <p style="font-size: 20px; line-height: 1.3; color: var(--color-texto-secundario);">
+                    Campaña de la ONU que involucra a hombres como Barack Obama en la defensa de la igualdad de género, promoviendo alianzas entre géneros.
+                </p>
+            </div>
 
-      <div class="modelo-card">
-        <h4>Ramón Flecha🧖‍♀️</h4>
-        <img src="imagenes/imagen12.jpg" alt="Ramón Flecha" class="modelo-img">
-        <p style="font-size: 20px; line-height: 1.3; color: #2D3748;">
-          Investigador español creador de las Comunidades de Aprendizaje, proyectos educativos que fomentan participación equitativa entre hombres y mujeres.
-        </p>
-      </div>
-    </div>  
-    
-    <p style="color: #2D3748;">Estas historias nos recuerdan que el cambio es posible cuando perseveramos y creemos en la igualdad de oportunidades para todas las personas.</p>
-  </div>
+            <div class="modelo-card">
+                <h4>Ramón Flecha🧖‍♀️</h4>
+                <img src="imagenes/imagen12.jpg" alt="Ramón Flecha" class="modelo-img">
+                <p style="font-size: 20px; line-height: 1.3; color: var(--color-texto-secundario);">
+                    Investigador español creador de las Comunidades de Aprendizaje, proyectos educativos que fomentan participación equitativa entre hombres y mujeres.
+                </p>
+            </div>
+        </div>  
+        
+        <p style="color: var(--color-texto-secundario);">Estas historias nos recuerdan que el cambio es posible cuando perseveramos y creemos en la igualdad de oportunidades para todas las personas.</p>
+    </div>
 </section>
 
 <style>
 .modelos-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 25px;
-  margin: 30px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin: 30px 0;
 }
 
 .modelo-card {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease;
+    background: var(--color-blanco-puro);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
 }
 
 .modelo-card:hover {
-  transform: translateY(-5px);
+    transform: translateY(-5px);
 }
 
 .modelo-img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin: 15px 0;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 15px 0;
 }
 
 .modelo-card h4 {
-  color: #2D3748;
-  font-size: 1.3rem;
-  margin-bottom: 10px;
+    color: var(--color-texto-secundario);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
 }
 
 .bloque.rosado {
-  background-color: #ffdef0;
-  padding: 30px;
-  border-radius: 15px;
+    background-color: var(--color-crema-pastel);
+    padding: 30px;
+    border-radius: 15px;
 }
 
 .contenido h2 {
-  text-align: center;
-  color: #2D3748;
-  margin-bottom: 25px;
-  font-size: 2rem;
+    text-align: center;
+    color: var(--color-texto-secundario);
+    margin-bottom: 25px;
+    font-size: 2rem;
 }
 
 .contenido h3 {
-  color: #2D3748;
-  margin-bottom: 20px;
-  font-size: 1.5rem;
+    color: var(--color-texto-secundario);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
 }
 
 @media (max-width: 768px) {
-  .modelos-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .modelo-img {
-    height: 180px;
-  }
+    .modelos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modelo-img {
+        height: 180px;
+    }
 }
 </style>
 <style>
-  /* Estilos específicos para la sección de modelos positivos */
-  .modelos-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-    margin: 2rem 0;
-  }
-  
-  .modelo-card {
-    background: #C7CEEA !important; /* Morado pastel suave */
-    border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .modelo-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-  }
-  
-  .modelo-card h4 {
-    color: #2D3748 !important;
-    margin-top: 0;
-    margin-bottom: 1rem;
-    border-bottom: 2px solid #A8D8EA; /* Azul pastel para el borde */
-    padding-bottom: 0.5rem;
-    width: 100%;
-    font-size: 1.3em;
-  }
-  
-  .modelo-img {
-    width: 200px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-    border: 3px solid #A8D8EA; /* Borde azul pastel */
-  }
-  
-  .modelo-card p {
-    color: #2D3748 !important;
-    text-align: justify;
-    margin: 0;
-    flex-grow: 1;
-    display: flex;
-    align-items: center;
-  }
+    /* Estilos específicos para la sección de modelos positivos */
+    .modelos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+    
+    .modelo-card {
+        background: var(--color-durazno-suave) !important; /* Durazno suave */
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .modelo-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+    
+    .modelo-card h4 {
+        color: var(--color-texto-principal) !important;
+        margin-top: 0;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid var(--color-rosa-medio); /* Rosa medio para el borde */
+        padding-bottom: 0.5rem;
+        width: 100%;
+        font-size: 1.3em;
+    }
+    
+    .modelo-img {
+        width: 200px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        border: 3px solid var(--color-rosa-medio); /* Borde rosa medio */
+    }
+    
+    .modelo-card p {
+        color: var(--color-texto-principal) !important;
+        text-align: justify;
+        margin: 0;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+    }
 </style>
 
 
-  <!-- SECCIÓN DE CINTIA Y CARLOS EN BURBUJAS -->
 <style>
 .personajes-section {
-  padding: 2rem;
-  max-width: 1200px;
-  margin: 40px auto;
-  background-color: rgba(225, 249, 249, 0.9);
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-  text-align: center;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 40px auto;
+    background-color: var(--color-crema-pastel);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
 }
 
 .personajes-section h2 {
-  margin-bottom: 2rem;
-  color: #000000;
-  border-bottom: 2px solid #fbc3f8;
-  display: inline-block;
-  padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+    color: var(--color-texto-principal);
+    border-bottom: 2px solid var(--color-rosa-medio);
+    display: inline-block;
+    padding-bottom: 0.5rem;
 }
 
 .personajes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
 }
 
 /* Cada burbuja */
 .personaje-card {
-  background-color: #f9dcfd;
-  border-radius: 50%; /* burbuja */
-  width: 250px;
-  height: 250px;
-  margin: 0 auto;
-  position: relative;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s;
+    background-color: var(--color-rosa-medio);
+    border-radius: 50%; /* burbuja */
+    width: 250px;
+    height: 250px;
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .personaje-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 /* Imagen del avatar dentro de la burbuja */
 .avatar-img {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%; /* redondear imagen */
-  object-fit: cover;
-  border: 3px solid #e7a6f8;
-  margin-bottom: 10px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* redondear imagen */
+    object-fit: cover;
+    border: 3px solid var(--color-malva-oscuro);
+    margin-bottom: 10px;
 }
 
 /* Nombre del personaje debajo de la burbuja */
 .personaje-info h3 {
-  margin: 0.5rem 0 0.3rem;
-  color: #000000;
-  font-size: 18px;
+    margin: 0.5rem 0 0.3rem;
+    color: var(--color-texto-principal);
+    font-size: 18px;
 }
 
 .personaje-info p {
-  font-size: 16px;
-  line-height: 1.5;
-  color: #000000;
-  padding: 0 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-texto-principal);
+    padding: 0 10px;
 }
 </style>
 
 <section class="personajes-section">
-  <h2>Nuestros Personajes</h2>
+    <h2>Nuestros Personajes</h2>
 
-  <div class="personajes-grid">
-   <!-- Carlos -->
-<div>
-  <div class="personaje-card">
-    <img src="imagenes/ChatGPT Image 17 sept 2025, 12_18_59.png" alt="Avatar Carlos" class="avatar-img">
-    <div class="personaje-info">
-      <h3>Carlos</h3>
-    </div>
-  </div>
-  <p style="font-size: 16px; line-height: 1.5; max-width: 250px; margin: 0 auto; color:#000000;">
-    Carlos se enfoca en la importancia de la educación y el respeto a la diversidad.
-  </p>
+    <div class="personajes-grid">
+        <div>
+            <div class="personaje-card">
+                <img src="imagenes/ChatGPT Image 17 sept 2025, 12_18_59.png" alt="Avatar Carlos" class="avatar-img">
+                <div class="personaje-info">
+                    <h3>Carlos</h3>
+                </div>
+            </div>
+            <p style="font-size: 16px; line-height: 1.5; max-width: 250px; margin: 0 auto; color:var(--color-texto-principal);">
+                Carlos se enfoca en la importancia de la educación y el respeto a la diversidad.
+            </p>
 
-  <!-- Video YouTube -->
-  <div style="text-align: center; margin-top: 10px;">
-    <iframe width="250" height="140" 
-      src="https://www.youtube.com/embed/sDtaR9XqJZ0?si=MqkpCoxcfmvaBP_m" 
-      title="YouTube video player" 
-      frameborder="0" 
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-      allowfullscreen>
-    </iframe>
-  </div>
-</div>
-
-
-   <!-- Cintia -->
-<div>
-  <div class="personaje-card">
-    <img src="imagenes/imagen niña.png" alt="Avatar Carlos" class="avatar-img">
-    <div class="personaje-info">
-      <h3>Cintia</h3>
-    </div>
-  </div>
-  <p style="font-size: 16px; line-height: 1.5; max-width: 250px; margin: 0 auto; color:#000000;">
-   inspira a los más jóvenes con historias de niñas y niños líderes que han hecho un cambio en su comunidad.
-  </p>
-
-  <!-- Video YouTube -->
-  <div style="text-align: center; margin-top: 10px;">
-    <iframe width="250" height="140" 
-      src="https://www.youtube.com/embed/pIaB5mqzPVc?si=FwAd6rZdVogSbOsJ" 
-      title="YouTube video player" 
-      frameborder="0" 
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-      allowfullscreen>
-    </iframe>
-  </div>
-</div>
-</section>
-
-   <!-- SECCIÓN DE ACTIVIDADES -->
-<section class="actividades-home">
-  <h2>Nuestras Actividades Interactivas</h2>
-  <div class="bloques-actividades">
-    <div class="bloque azul actividad-card">
-      <h3>Sopa de Letras</h3>
-      <p style="font-size: 20px; line-height: 1.7;">
-        Encuentra palabras relacionadas con igualdad de género mientras aprendes su significado.
-      </p>
-      <ul>
-        <li>8 palabras clave</li>
-        <li>Definiciones incluidas</li>
-        <li>Diversos niveles de dificultad</li>
-      </ul>
-      <a href="actividades.html#sopa" class="btn">Jugar ahora</a>
-    </div>
-    
-    <div class="bloque verde actividad-card">
-      <h3>Quiz de Conocimiento</h3>
-      <p style="font-size: 20px; line-height: 1.7;">
-        Pon a prueba lo que sabes sobre igualdad con nuestro cuestionario interactivo.
-      </p>
-      <ul>
-        <li>10 preguntas fundamentales</li>
-        <li>Retroalimentación inmediata</li>
-        <li>Temas diversos</li>
-      </ul>
-      <a href="actividades.html#quiz" class="btn">Comenzar quiz</a>
-    </div>
-  </div>
-</section>
-
-<style>
-  /* Estilos para la sección de actividades */
-  .actividades-home {
-    padding: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .actividades-home h2 {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: #2d3436;
-    border-bottom: 2px solid #FFB6C1;
-    padding-bottom: 0.5rem;
-    display: inline-block;
-  }
-
-  .bloques-actividades {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-    margin: 0 auto;
-  }
-
-  .actividad-card {
-    background: inherit !important;
-    border-radius: 12px;
-    padding: 2rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
-    text-align: center;
-    max-width: 400px;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .actividad-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-  }
-
-  .actividad-card h3 {
-    color: inherit !important;
-    margin-top: 0;
-    margin-bottom: 1rem;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
-    padding-bottom: 0.5rem;
-    width: 100%;
-    font-size: 1.5em;
-  }
-
-  .actividad-card p {
-    color: inherit !important;
-    text-align: center;
-    margin-bottom: 1.5rem;
-  }
-
-  .actividad-card ul {
-    padding-left: 0;
-    list-style-position: inside;
-    text-align: center;
-    margin-bottom: 2rem;
-    width: 100%;
-  }
-
-  .actividad-card li {
-    text-align: center;
-    margin-bottom: 0.5rem;
-    color: inherit !important;
-  }
-
-  .actividad-card .btn {
-    margin-top: auto;
-    width: auto;
-    min-width: 150px;
-  }
-
-  /* Mantener colores originales */
-  .bloque.azul.actividad-card {
-    background: #A8D8EA !important; /* Azul pastel */
-    color: #2D3748 !important;
-  }
-
-  .bloque.verde.actividad-card {
-    background: #B5EAD7 !important; /* Verde pastel */
-    color: #2D3748 !important;
-  }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    .bloques-actividades {
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .actividad-card {
-      max-width: 100%;
-    }
-  }
-</style>
-
-
-   <section class="testimonios">
-  <h2>Lo que dicen nuestras voces</h2>
-  <div class="bloques-testimonios">
-    <div class="bloque rosado testimonio-card">
-      <p style="font-size: 20px; line-height: 1.7;">
-        "Gracias a este espacio entendí lo importante que es respetar las diferencias."<br>- María, 14 años
-      </p>
-    </div>
-    <div class="bloque azul testimonio-card">
-      <p style="font-size: 20px; line-height: 1.7;">
-        "Aprendí sobre igualdad de forma divertida con los juegos."<br>- Juan, 12 años
-      </p>
-    </div>
-  </div>
-</section>
-
-<style>
-  /* Estilos para la sección de testimonios */
-  .testimonios {
-    padding: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .testimonios h2 {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: #2d3436;
-    border-bottom: 2px solid #FFB6C1;
-    padding-bottom: 0.5rem;
-    display: inline-block;
-  }
-
-  .bloques-testimonios {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-    margin: 0 auto;
-  }
-
-  .testimonio-card {
-    background: inherit !important;
-    border-radius: 12px;
-    padding: 2rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
-    text-align: center;
-    max-width: 400px;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .testimonio-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-  }
-
-  .testimonio-card p {
-    color: inherit !important;
-    text-align: center;
-    margin: 0;
-  }
-
-  /* Mantener colores originales */
-  .bloque.rosado.testimonio-card {
-    background: #FFB6C1 !important; /* Rosa pastel */
-    color: #2D3748 !important;
-  }
-
-  .bloque.azul.testimonio-card {
-    background: #A8D8EA !important; /* Azul pastel */
-    color: #2D3748 !important;
-  }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    .bloques-testimonios {
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .testimonio-card {
-      max-width: 100%;
-    }
-  }
-</style>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-content">
-      <div class="redes-sociales">
-        <h3>Síguenos</h3>
-        <div class="redes">
-          <a href="https://whatsapp.com/channel/0029VbBk6fp1HspqADhPJh2y" target="_blank">
-            <img src="imagenes/whatsapp.png" alt="WhatsApp">
-          </a>
-          <a href="https://www.facebook.com/share/178E8FmNDa/" target="_blank">
-            <img src="imagenes/facebook.png" alt="Facebook">
-          </a>
-          <a href="https://www.instagram.com/k_voces_libres_a?igsh=MWJ4Mm51ZWkwbzJ6Mw==" target="_blank">
-            <img src="imagenes/instagram.png" alt="Instagram">
-          </a>
+            <div style="text-align: center; margin-top: 10px;">
+                <iframe width="250" height="140" 
+                    src="https://www.youtube.com/embed/sDtaR9XqJZ0?si=MqkpCoxcfmvaBP_m" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
         </div>
-      </div>
-      
 
-    <div class="copyright">
-      <p>&copy; 2025 Voces Libres. Todos los derechos reservados.</p>
-    </div>
-  </footer>
 
-  <script src="script.js"></script>
-</body>
-</html>
+        <div>
+            <div class="personaje-card" style="background-color: var(--color-malva-oscuro);">
+                <img src="imagenes/imagen niña.png" alt="Avatar Carlos" class="avatar-img">
+                <div class="personaje-info">
+                    <h3>Cintia</h3>
+                </div>
+            </div>
+            <p style="font-size: 16px; line-height: 1.5; max-width: 250px; margin: 0 auto; color:var(--color-texto-principal);">
+                inspira a los más jóvenes con historias de niñas y niños líderes que han hecho un cambio en su comunidad.
+            </p>
+
+            <div style="text-align: center; margin-top: 10px;">
+                <iframe width="250" height="140" 
+                    src="https://www.youtube.com/embed/pIaB5mqzPVc?si=FwAd6rZdVogSbOsJ" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="actividades-home">
+        <h2>Nuestras Actividades Interactivas</h2>
+        <div class="bloques-actividades">
+            <div class="bloque azul actividad-card" style="background-color: var(--color-rosa-medio);">
+                <h3>Sopa de Letras</h3>
+                <p style="font-size: 20px; line-height: 1.7;">
+                    Encuentra palabras relacionadas con igualdad de género mientras aprendes su significado.
+                </p>
+                <ul>
+                    <li>8 palabras clave</li>
+                    <li>Definiciones incluidas</li>
+                    <li>Diversos niveles de dificultad</li>
+                </ul>
+                <a href="actividades.html#sopa" class="btn">Jugar ahora</a>
+            </div>
+            
+            <div class="bloque verde actividad-card" style="background-color: var(--color-durazno-suave);">
+                <h3>Quiz de Conocimiento</h3>
+                <p style="font-size: 20px; line-height: 1.7;">
+                    Pon a prueba lo que sabes sobre igualdad con nuestro cuestionario interactivo.
+                </p>
+                <ul>
+                    <li>10 preguntas fundamentales</li>
+                    <li>Retroalimentación inmediata</li>
+                    <li>Temas diversos</li>
+                </ul>
+                <a href="actividades.html#quiz" class="btn">Comenzar quiz</a>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* Estilos para la sección de actividades */
+        .actividades-home {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .actividades-home h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--color-texto-secundario);
+            border-bottom: 2px solid var(--color-rosa-medio);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .bloques-actividades {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
