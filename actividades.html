@@ -79,6 +79,19 @@
         }
         
         /* ==================================== */
+        /* CONTENEDOR PRINCIPAL PARA CENTRAR ACTIVIDADES */
+        /* ==================================== */
+        .contenedor-actividades {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ==================================== */
         /* ESTILOS ADICIONALES (Secciones de Contenido) */
         /* ==================================== */
 
@@ -266,8 +279,8 @@
         .actividad {
             display: none;
             padding: 20px;
+            width: 100%;
             max-width: 1200px;
-            margin: 0 auto;
         }
         
         .actividad.activa {
@@ -892,79 +905,82 @@
         </ul>
     </nav>
 
-    <!-- MENÚ INTERNO DE ACTIVIDADES -->
-    <section class="menu-interno">
-        <button onclick="mostrarActividad('sopa')" class="active">Sopa de Letras</button>
-        <button onclick="mostrarActividad('quiz')">Quiz</button>
-    </section>
+    <!-- CONTENEDOR PRINCIPAL PARA CENTRAR ACTIVIDADES -->
+    <div class="contenedor-actividades">
+        <!-- MENÚ INTERNO DE ACTIVIDADES -->
+        <section class="menu-interno">
+            <button onclick="mostrarActividad('sopa')" class="active">Sopa de Letras</button>
+            <button onclick="mostrarActividad('quiz')">Quiz</button>
+        </section>
 
-    <!-- SOPA DE LETRAS -->
-    <section id="sopa" class="actividad sopa-activa activa">
-        <div class="sopa-header">
-            <h2>🎮 Sopa de Letras - Igualdad de Género 🎯</h2>
-            <div class="game-stats">
-                <div class="timer">⏱️ Tiempo: <span id="tiempo">00:00</span></div>
-                <div class="score">🏆 Puntos: <span id="puntos">0</span></div>
-                <button id="comenzar" class="btn-comenzar">🚀 Comenzar Sopa</button>
-                <button id="reiniciar" class="btn-reiniciar" style="display:none;">🔄 Reiniciar</button>
-            </div>
-        </div>
-
-        <div class="sopa-container">
-            <div class="wordlist">
-                <h3>🔍 Palabras a encontrar:</h3>
-                <ul class="palabras-lista">
-                    <li data-word="IGUALDAD">✅ Igualdad</li>
-                    <li data-word="GENERO">🔍 Género</li>
-                    <li data-word="FEMINISMO">💜 Feminismo</li>
-                    <li data-word="DERECHOS">⚖️ Derechos</li>
-                    <li data-word="SORORIDAD">👭 Sororidad</li>
-                    <li data-word="EQUIDAD">⚖️ Equidad</li>
-                    <li data-word="EMPODERAMIENTO">💪 Empoderamiento</li>
-                    <li data-word="RESPETO">☺️ Respeto</li>
-                    <li data-word="RESPONSABILIDAD">😉 Responsabilidad</li>
-                    <li data-word="OPORTUNIDADES">👩‍🎓 Oportunidades</li>
-                    <li data-word="INCLUSION">🫡 Inclusión</li>
-                    <li data-word="PARTICIPACION">👨‍🏫 Participación</li>
-                    <li data-word="PROGRESO">💸 Progreso</li>
-                </ul>
-            </div>
-
-            <div class="sopa-board-container">
-                <div class="sopa-board" id="sopaBoard"></div>
-                <div class="sopa-instructions">
-                    <p>🎯 <strong>Instrucciones:</strong> Haz clic y arrastra para seleccionar palabras</p>
-                    <p>✨ <strong>Consejo:</strong> Solo horizontal, vertical o diagonal</p>
+        <!-- SOPA DE LETRAS -->
+        <section id="sopa" class="actividad sopa-activa activa">
+            <div class="sopa-header">
+                <h2>🎮 Sopa de Letras - Igualdad de Género 🎯</h2>
+                <div class="game-stats">
+                    <div class="timer">⏱️ Tiempo: <span id="tiempo">00:00</span></div>
+                    <div class="score">🏆 Puntos: <span id="puntos">0</span></div>
+                    <button id="comenzar" class="btn-comenzar">🚀 Comenzar Sopa</button>
+                    <button id="reiniciar" class="btn-reiniciar" style="display:none;">🔄 Reiniciar</button>
                 </div>
             </div>
-        </div>
 
-        <!-- Modal -->
-        <div id="modalFelicitaciones" class="modal">
-            <div class="modal-content">
-                <span class="close">&times;</span>
-                <h2>🎉 ¡Felicidades! 🎉</h2>
-                <p>¡Completaste la sopa de letras!</p>
-                <p>⏱️ Tiempo: <span id="tiempoFinal">00:00</span></p>
-                <p>🏆 Puntuación: <span id="puntosFinal">0</span></p>
-                <button id="jugarOtraVez" class="btn-jugar">🔄 Jugar otra vez</button>
+            <div class="sopa-container">
+                <div class="wordlist">
+                    <h3>🔍 Palabras a encontrar:</h3>
+                    <ul class="palabras-lista">
+                        <li data-word="IGUALDAD">✅ Igualdad</li>
+                        <li data-word="GENERO">🔍 Género</li>
+                        <li data-word="FEMINISMO">💜 Feminismo</li>
+                        <li data-word="DERECHOS">⚖️ Derechos</li>
+                        <li data-word="SORORIDAD">👭 Sororidad</li>
+                        <li data-word="EQUIDAD">⚖️ Equidad</li>
+                        <li data-word="EMPODERAMIENTO">💪 Empoderamiento</li>
+                        <li data-word="RESPETO">☺️ Respeto</li>
+                        <li data-word="RESPONSABILIDAD">😉 Responsabilidad</li>
+                        <li data-word="OPORTUNIDADES">👩‍🎓 Oportunidades</li>
+                        <li data-word="INCLUSION">🫡 Inclusión</li>
+                        <li data-word="PARTICIPACION">👨‍🏫 Participación</li>
+                        <li data-word="PROGRESO">💸 Progreso</li>
+                    </ul>
+                </div>
+
+                <div class="sopa-board-container">
+                    <div class="sopa-board" id="sopaBoard"></div>
+                    <div class="sopa-instructions">
+                        <p>🎯 <strong>Instrucciones:</strong> Haz clic y arrastra para seleccionar palabras</p>
+                        <p>✨ <strong>Consejo:</strong> Solo horizontal, vertical o diagonal</p>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
 
-    <!-- QUIZ -->
-    <section id="quiz" class="actividad quiz-activo">
-        <h2 style="color: #000000;">Quiz sobre Igualdad de Género</h2>
-        
-        <div class="quiz-container">
-            <div id="pregunta-actual" class="contador-pregunta" style="color: #000000; background-color: #f8d7e3;">1 de 10</div>
-            <div id="pregunta" class="pregunta animacion-entrada" style="background-color: #e6a8c5; color: #000000;"></div>
-            <div id="opciones" class="opciones animacion-opciones"></div>
-            <button id="siguiente-btn" class="btn-siguiente animacion-boton" onclick="siguientePregunta()" style="background-color: #e6a8c5; color: #000000;">Siguiente</button>
-            <div id="resultado" class="resultado animacion-resultado" style="background-color: #e6a8c5; color: #000000;"></div>
-            <button id="reiniciar-quiz" class="btn-reiniciar-quiz" onclick="reiniciarQuiz()" style="display: none;">🔄 Reiniciar Quiz</button>
-        </div>
-    </section>
+            <!-- Modal -->
+            <div id="modalFelicitaciones" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>🎉 ¡Felicidades! 🎉</h2>
+                    <p>¡Completaste la sopa de letras!</p>
+                    <p>⏱️ Tiempo: <span id="tiempoFinal">00:00</span></p>
+                    <p>🏆 Puntuación: <span id="puntosFinal">0</span></p>
+                    <button id="jugarOtraVez" class="btn-jugar">🔄 Jugar otra vez</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz" class="actividad quiz-activo">
+            <h2 style="color: #000000;">Quiz sobre Igualdad de Género</h2>
+            
+            <div class="quiz-container">
+                <div id="pregunta-actual" class="contador-pregunta" style="color: #000000; background-color: #f8d7e3;">1 de 10</div>
+                <div id="pregunta" class="pregunta animacion-entrada" style="background-color: #f8e5ee; color: #000000;"></div>
+                <div id="opciones" class="opciones animacion-opciones"></div>
+                <button id="siguiente-btn" class="btn-siguiente animacion-boton" onclick="siguientePregunta()" style="background-color: #f8e9f0; color: #000000;">Siguiente</button>
+                <div id="resultado" class="resultado animacion-resultado" style="background-color: #ffecf5; color: #000000;"></div>
+                <button id="reiniciar-quiz" class="btn-reiniciar-quiz" onclick="reiniciarQuiz()" style="display: none;">🔄 Reiniciar Quiz</button>
+            </div>
+        </section>
+    </div>
 
     <!-- FOOTER -->
     <footer>
