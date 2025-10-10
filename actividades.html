@@ -803,6 +803,29 @@
             color: #000000;
         }
 
+        /* Botón de reinicio para el quiz */
+        .btn-reiniciar-quiz {
+            display: block;
+            margin: 20px auto;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #d48bb1;
+            background-color: #e6a8c5;
+            color: #000000;
+        }
+
+        .btn-reiniciar-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 139, 177, 0.4);
+            background-color: #d48bb1;
+            color: #000000;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .quiz-container {
@@ -886,51 +909,45 @@
                 <button id="reiniciar" class="btn-reiniciar" style="display:none;">🔄 Reiniciar</button>
             </div>
         </div>
-        
+
         <div class="sopa-container">
             <div class="wordlist">
                 <h3>🔍 Palabras a encontrar:</h3>
                 <ul class="palabras-lista">
-                    <li id="igualdad" data-word="IGUALDAD">✅ Igualdad</li>
-                    <li id="genero" data-word="GENERO">🔍 Género</li>
-                    <li id="feminismo" data-word="FEMINISMO">💜 Feminismo</li>
-                    <li id="derechos" data-word="DERECHOS">⚖️ Derechos</li>
-                    <li id="sororidad" data-word="SORORIDAD">👭 Sororidad</li>
-                    <li id="equidad" data-word="EQUIDAD">⚖️ Equidad</li>
-                    <li id="empoderamiento" data-word="EMPODERAMIENTO">💪 Empoderamiento</li>
-                    <li id="respeto" data-word="RESPETO">☺️ Respeto</li>
-                    <li id="responsabilidad" data-word="RESPONSABILIDAD">😉 Responsabilidad</li>
-                    <li id="oportunidades" data-word="OPORTUNIDADES">👩‍🎓 Oportunidades</li>
-                    <li id="inclusión" data-word="INCLUSIÓN">🫡 Inclusión</li>
-                    <li id="participación" data-word="PARTICIPACIÓN">👨‍🏫 Participación</li>
-                    <li id="progreso" data-word="PROGRESO">💸 Progreso</li>
+                    <li data-word="IGUALDAD">✅ Igualdad</li>
+                    <li data-word="GENERO">🔍 Género</li>
+                    <li data-word="FEMINISMO">💜 Feminismo</li>
+                    <li data-word="DERECHOS">⚖️ Derechos</li>
+                    <li data-word="SORORIDAD">👭 Sororidad</li>
+                    <li data-word="EQUIDAD">⚖️ Equidad</li>
+                    <li data-word="EMPODERAMIENTO">💪 Empoderamiento</li>
+                    <li data-word="RESPETO">☺️ Respeto</li>
+                    <li data-word="RESPONSABILIDAD">😉 Responsabilidad</li>
+                    <li data-word="OPORTUNIDADES">👩‍🎓 Oportunidades</li>
+                    <li data-word="INCLUSION">🫡 Inclusión</li>
+                    <li data-word="PARTICIPACION">👨‍🏫 Participación</li>
+                    <li data-word="PROGRESO">💸 Progreso</li>
                 </ul>
             </div>
 
             <div class="sopa-board-container">
                 <div class="sopa-board" id="sopaBoard"></div>
                 <div class="sopa-instructions">
-                    <p>🎯 <strong>Instrucciones:</strong> Haz clic y arrastra en línea recta para seleccionar</p>
-                    <p>✨ <strong>Consejo:</strong> Solo se permiten selecciones en horizontal, vertical o diagonal</p>
-                    <p>🚀 <strong>Para comenzar:</strong> Presiona el botón "Comenzar Sopa"</p>
+                    <p>🎯 <strong>Instrucciones:</strong> Haz clic y arrastra para seleccionar palabras</p>
+                    <p>✨ <strong>Consejo:</strong> Solo horizontal, vertical o diagonal</p>
                 </div>
             </div>
         </div>
 
-        <!-- Modal de felicitaciones -->
+        <!-- Modal -->
         <div id="modalFelicitaciones" class="modal">
             <div class="modal-content">
                 <span class="close">&times;</span>
                 <h2>🎉 ¡Felicidades! 🎉</h2>
-                <div class="resultados-finales">
-                    <p>¡Completaste la sopa de letras!</p>
-                    <div class="stats-finales">
-                        <p>⏱️ Tiempo total: <span id="tiempoFinal">00:00</span></p>
-                        <p>🏆 Puntuación: <span id="puntosFinal">0</span> puntos</p>
-                        <p>⭐ Palabras encontradas: <span id="palabrasEncontradas">0</span>/7</p>
-                    </div>
-                    <button id="jugarOtraVez" class="btn-jugar">🔄 Jugar otra vez</button>
-                </div>
+                <p>¡Completaste la sopa de letras!</p>
+                <p>⏱️ Tiempo: <span id="tiempoFinal">00:00</span></p>
+                <p>🏆 Puntuación: <span id="puntosFinal">0</span></p>
+                <button id="jugarOtraVez" class="btn-jugar">🔄 Jugar otra vez</button>
             </div>
         </div>
     </section>
@@ -945,6 +962,7 @@
             <div id="opciones" class="opciones animacion-opciones"></div>
             <button id="siguiente-btn" class="btn-siguiente animacion-boton" onclick="siguientePregunta()" style="background-color: #e6a8c5; color: #000000;">Siguiente</button>
             <div id="resultado" class="resultado animacion-resultado" style="background-color: #e6a8c5; color: #000000;"></div>
+            <button id="reiniciar-quiz" class="btn-reiniciar-quiz" onclick="reiniciarQuiz()" style="display: none;">🔄 Reiniciar Quiz</button>
         </div>
     </section>
 
@@ -993,7 +1011,7 @@
         
         class SopaDeLetras {
             constructor() {
-                this.palabras = ['IGUALDAD', 'GENERO', 'FEMINISMO', 'DERECHOS', 'SORORIDAD', 'EQUIDAD', 'EMPODERAMIENTO'];
+                this.palabras = ['IGUALDAD', 'GENERO', 'FEMINISMO', 'DERECHOS', 'SORORIDAD', 'EQUIDAD', 'EMPODERAMIENTO', 'RESPETO', 'RESPONSABILIDAD', 'OPORTUNIDADES', 'INCLUSION', 'PARTICIPACION', 'PROGRESO'];
                 this.tablero = [];
                 this.tamano = 15;
                 this.palabrasEncontradas = new Set();
@@ -1300,7 +1318,7 @@
         // CÓDIGO PARA EL QUIZ
         // ============================================
         
-        // Preguntas del quiz
+        // Preguntas del quiz - CORREGIDAS: Las respuestas correctas están dispersas
         const preguntasQuiz = [
             {
                 pregunta: "¿Qué significa igualdad de género?",
@@ -1404,13 +1422,49 @@
             }
         ];
 
+        // Función para mezclar aleatoriamente las opciones de respuesta
+        function mezclarOpciones(pregunta) {
+            // Crear copia de las opciones
+            const opcionesMezcladas = [...pregunta.opciones];
+            const respuestaCorrecta = opcionesMezcladas[pregunta.respuestaCorrecta];
+            
+            // Mezclar las opciones
+            for (let i = opcionesMezcladas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [opcionesMezcladas[i], opcionesMezcladas[j]] = [opcionesMezcladas[j], opcionesMezcladas[i]];
+            }
+            
+            // Encontrar la nueva posición de la respuesta correcta
+            const nuevaPosicionCorrecta = opcionesMezcladas.indexOf(respuestaCorrecta);
+            
+            return {
+                pregunta: pregunta.pregunta,
+                opciones: opcionesMezcladas,
+                respuestaCorrecta: nuevaPosicionCorrecta
+            };
+        }
+
         let preguntaActual = 0;
         let puntuacion = 0;
         let respuestaSeleccionada = null;
+        let preguntasMezcladas = [];
+
+        function inicializarQuiz() {
+            // Mezclar las preguntas y opciones
+            preguntasMezcladas = preguntasQuiz.map(pregunta => mezclarOpciones(pregunta));
+            preguntaActual = 0;
+            puntuacion = 0;
+            respuestaSeleccionada = null;
+            
+            // Ocultar botón de reinicio al inicio
+            document.getElementById('reiniciar-quiz').style.display = 'none';
+            
+            cargarPregunta();
+        }
 
         function cargarPregunta() {
-            const pregunta = preguntasQuiz[preguntaActual];
-            document.getElementById('pregunta-actual').textContent = `${preguntaActual + 1} de ${preguntasQuiz.length}`;
+            const pregunta = preguntasMezcladas[preguntaActual];
+            document.getElementById('pregunta-actual').textContent = `${preguntaActual + 1} de ${preguntasMezcladas.length}`;
             document.getElementById('pregunta').textContent = pregunta.pregunta;
             
             const opcionesContainer = document.getElementById('opciones');
@@ -1436,7 +1490,7 @@
             respuestaSeleccionada = indice;
             animarSeleccionOpcion(elemento);
             
-            const pregunta = preguntasQuiz[preguntaActual];
+            const pregunta = preguntasMezcladas[preguntaActual];
             const todasOpciones = document.querySelectorAll('.opcion');
             
             if (indice === pregunta.respuestaCorrecta) {
@@ -1453,7 +1507,7 @@
         function siguientePregunta() {
             preguntaActual++;
             
-            if (preguntaActual < preguntasQuiz.length) {
+            if (preguntaActual < preguntasMezcladas.length) {
                 respuestaSeleccionada = null;
                 cargarPregunta();
             } else {
@@ -1462,15 +1516,15 @@
         }
 
         function mostrarResultadoFinal() {
-            const porcentaje = Math.round((puntuacion / preguntasQuiz.length) * 100);
+            const porcentaje = Math.round((puntuacion / preguntasMezcladas.length) * 100);
             let mensaje = '';
             
             if (porcentaje >= 80) {
-                mensaje = `¡Excelente! Obtuviste ${puntuacion}/${preguntasQuiz.length} (${porcentaje}%). Eres un experto en igualdad de género.`;
+                mensaje = `¡Excelente! Obtuviste ${puntuacion}/${preguntasMezcladas.length} (${porcentaje}%). Eres un experto en igualdad de género.`;
             } else if (porcentaje >= 60) {
-                mensaje = `¡Buen trabajo! Obtuviste ${puntuacion}/${preguntasQuiz.length} (${porcentaje}%). Tienes buen conocimiento sobre igualdad de género.`;
+                mensaje = `¡Buen trabajo! Obtuviste ${puntuacion}/${preguntasMezcladas.length} (${porcentaje}%). Tienes buen conocimiento sobre igualdad de género.`;
             } else {
-                mensaje = `Obtuviste ${puntuacion}/${preguntasQuiz.length} (${porcentaje}%). Sigue aprendiendo sobre igualdad de género.`;
+                mensaje = `Obtuviste ${puntuacion}/${preguntasMezcladas.length} (${porcentaje}%). Sigue aprendiendo sobre igualdad de género.`;
             }
             
             document.getElementById('pregunta-actual').style.display = 'none';
@@ -1479,7 +1533,15 @@
             document.getElementById('siguiente-btn').style.display = 'none';
             document.getElementById('resultado').textContent = mensaje;
             
+            // Mostrar botón de reinicio
+            document.getElementById('reiniciar-quiz').style.display = 'block';
+            
             animarResultadoFinal();
+        }
+
+        // Función para reiniciar el quiz
+        function reiniciarQuiz() {
+            inicializarQuiz();
         }
 
         // Funciones de animación para el quiz
@@ -1543,8 +1605,8 @@
             // Inicializar la sopa de letras
             new SopaDeLetras();
             
-            // Cargar la primera pregunta del quiz
-            cargarPregunta();
+            // Inicializar el quiz
+            inicializarQuiz();
         });
     </script>
 </body>

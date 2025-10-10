@@ -67,7 +67,12 @@ const sopaConfig = {
     genero: { palabra: "GENERO", encontrada: false },
     feminismo: { palabra: "FEMINISMO", encontrada: false },
     derechos: { palabra: "DERECHOS", encontrada: false },
-    sororidad: { palabra: "SORORIDAD", encontrada: false }
+    respeto: { palabra: "RESPETO", encontrada: false },
+     responsabilidad: { palabra: "RESPONSABILIDAD", encontrada: false },
+      oportunidades: { palabra: "OPORTUNIDADES", encontrada: false },
+       inclusión: { palabra: "INCLUSIÓN", encontrada: false },
+        participación: { palabra: "PARTICIPACIÓN", encontrada: false },
+         progreso: { palabra: "PROGRESO", encontrada: false },
   },
   gridSize: { rows: 12, cols: 12 },
   palabrasPosiciones: {}
