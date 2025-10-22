@@ -32,7 +32,7 @@ header, nav {
   background: linear-gradient(90deg, var(--amarillo-luz), var(--durazno-suave), var(--rosa-pastel), var(--malva));
   background-size: 300% 300%;
   animation: gradientFlow 6s ease infinite;
-  color: white;
+  color: rgb(8, 0, 0);
   text-align: center;
   padding: 1.5rem 1rem;
   border-bottom: 4px solid var(--rosa-pastel);
